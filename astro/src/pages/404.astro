@@ -3,15 +3,32 @@ import ArrowText from '../components/ArrowText.astro';
 import Layout from '../layouts/Layout.astro';
 import { site } from '../data/site';
 const s = site.en.notFound;
+const p = site.pl.notFound;
 ---
 <Layout title={s.title} description={s.desc} locale="en" path="/404" noindex>
-  <section class="wrap nf">
+  <section class="wrap nf" data-nf="en">
     <p class="index">404</p>
     <h1>{s.title}</h1>
     <p class="lead">{s.desc}</p>
     <p><a class="link-arrow" href="/"><ArrowText text={s.home} /></a></p>
   </section>
+  {/* Pages serves this one file for every miss, so the Polish text is switched in for addresses under /pl/. */}
+  <section class="wrap nf" data-nf="pl" lang="pl" hidden>
+    <p class="index">404</p>
+    <h1>{p.title}</h1>
+    <p class="lead">{p.desc}</p>
+    <p><a class="link-arrow" href="/pl/"><ArrowText text={p.home} /></a></p>
+  </section>
+  <script is:inline>
+    if (/^\/pl(\/|$)/.test(location.pathname)) {
+      document.querySelector('[data-nf="en"]').hidden = true;
+      document.querySelector('[data-nf="pl"]').hidden = false;
+      document.documentElement.lang = 'pl';
+      document.title = document.querySelector('[data-nf="pl"] h1').textContent + ' — Global Storm';
+    }
+  </script>
 </Layout>
 <style>
   .nf { padding-block: 96px 128px; display: grid; gap: 22px; justify-items: start; }
+  .nf[hidden] { display: none; }
 </style>

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import Consent from '../components/Consent.astro';
 import { showNeriticLink } from '../data/features';
 import neriticNavCss from '../styles/neritic-nav.css?raw';
 import { localizePath, type Locale } from '../i18n/ui';
@@ -24,7 +25,7 @@ const skip = locale === 'pl' ? 'Przejdź do treści' : 'Skip to content';
 // Minimal social preview: ONE static OG image,
 // image-preview only — no share buttons/UI. title/description/url/image + card type only.
 const ogImage = site + '/og.png';
-const metaDesc = description ?? (locale === 'pl' ? 'HurricaneOS — zarządzany, niezmienny system edge.' : 'HurricaneOS — operated, immutable edge OS.');
+const metaDesc = description ?? (locale === 'pl' ? 'HurricaneOS — zarządzany, niezmienny system edge.' : 'HurricaneOS — managed, immutable edge OS.');
 ---
 <!doctype html>
 <html lang={locale}>
@@ -65,6 +66,7 @@ const metaDesc = description ?? (locale === 'pl' ? 'HurricaneOS — zarządzany,
       <slot />
     </main>
     <Footer locale={locale} />
+    <Consent locale={locale} />
     <script is:inline>
       (function () {
         var els = document.querySelectorAll('.reveal');

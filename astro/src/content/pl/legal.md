@@ -5,7 +5,7 @@ route: legal
 
 # Polityka prywatności
 
-Ostatnia aktualizacja: 21 października 2026
+Ostatnia aktualizacja: 11 grudnia 2026
 
 ## Kto odpowiada za Twoje dane
 
@@ -21,11 +21,51 @@ W sprawach dotyczących tej polityki lub Twoich danych napisz na
 
 ## Co zbieramy i po co
 
+<!-- analytics:off -->
+
 ### Nic — za samo odwiedzenie strony
 
 Ta strona nie zapisuje plików cookie, nie uruchamia analityki i nie ładuje
 skryptów zewnętrznych. Nie ma tu piksela śledzącego, sieci reklamowej ani
 pytania o zgodę — bo nie ma na co jej wyrażać.
+
+<!-- analytics:end -->
+
+<!-- analytics:on -->
+
+### Statystyki odwiedzin — tylko za Twoją zgodą
+
+Przy pierwszej wizycie pytamy, czy możemy liczyć odwiedziny za pomocą Google
+Analytics 4. Dopóki nie odpowiesz, a także gdy odmówisz, nic nie jest ładowane
+z serwerów Google i nie zapisujemy plików cookie. Strona działa tak samo
+w obu przypadkach. Twoja odpowiedź jest zapamiętana w pamięci lokalnej
+przeglądarki i nie jest do nas wysyłana. Jeśli Twoja przeglądarka wysyła
+sygnał Global Privacy Control, traktujemy go jako odmowę i nie pytamy.
+
+Jeśli się zgodzisz, przeglądarka pobierze skrypt Google i zapisze pliki cookie
+Google Analytics (`_ga` oraz drugi plik, którego nazwa zaczyna się od `_ga_`,
+przechowywane do dwóch lat). Za ich pomocą Google rejestruje dla nas, które
+strony są oglądane, z jakiej strony nastąpiło wejście, przybliżoną lokalizację
+(kraj i miasto, ustalane na podstawie adresu IP, którego Google Analytics 4
+nie przechowuje) oraz rodzaj urządzenia i przeglądarki. Korzystamy z tego
+wyłącznie po to, by wiedzieć, ile osób odwiedza stronę i które strony czyta.
+Nie używamy tych danych do reklam i nie łączymy ich ze zgłoszeniami
+z formularza ani z pocztą.
+
+- **Podstawa prawna:** Twoja zgoda — art. 6 ust. 1 lit. a RODO. Zgoda jest
+  też podstawą zapisania plików cookie na Twoim urządzeniu.
+- **Zmiana decyzji:** użyj „Ustawień cookies” na dole dowolnej strony. Po
+  wycofaniu zgody statystyki przestają być zbierane, a pliki cookie Google
+  Analytics tej strony są usuwane z przeglądarki. Wycofanie zgody nie wpływa
+  na to, co zebrano wcześniej.
+- **Okres przechowywania:** Google Analytics przechowuje dane o odwiedzinach
+  do 14 miesięcy.
+- **Zakres:** strony tego serwisu. Dokumentacja pod adresem /docs nie ładuje
+  Google Analytics.
+
+Na tej stronie nie ma sieci reklamowej ani piksela śledzącego.
+
+<!-- analytics:end -->
 
 ### Formularz zapytania o demo
 
@@ -83,6 +123,14 @@ własnych zasad.
   contact@globalstorm.cloud. Lokalizacja: UE i Stany Zjednoczone.
 - **GitHub, Inc.** — hosting strony i dokumentacji (GitHub Pages), w tym logi
   żądań z adresami IP odwiedzających. Lokalizacja: Stany Zjednoczone.
+
+<!-- analytics:on -->
+
+Google Ireland Limited / Google LLC dostarcza też Google Analytics 4
+(statystyki odwiedzin), wyłącznie za Twoją zgodą. Lokalizacja: UE i Stany
+Zjednoczone.
+
+<!-- analytics:end -->
 
 Przekazanie danych do Stanów Zjednoczonych opiera się na certyfikacji odbiorcy
 w ramach Ram Ochrony Danych UE–USA (art. 45 RODO), a dodatkowo na standardowych

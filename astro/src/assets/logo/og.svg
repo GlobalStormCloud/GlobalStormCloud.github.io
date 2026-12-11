@@ -28,7 +28,7 @@
   <ellipse cx="172" cy="326" rx="22" ry="16" fill="#f5a300"/>
 
   <!-- tagline (Saira-like weight; path-free text, system fallback at raster time) -->
-  <text x="96" y="470" fill="#f4f4f1" font-family="Saira, Inter, system-ui, sans-serif" font-size="52" font-weight="640" letter-spacing="-0.5">Operated immutable edge OS</text>
+  <text x="96" y="470" fill="#f4f4f1" font-family="Saira, Inter, system-ui, sans-serif" font-size="52" font-weight="640" letter-spacing="-0.5">Managed immutable edge OS</text>
   <text x="96" y="520" fill="#9aa4af" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="400">For x86 and ARM fleets · EU vendor, EU-hosted (within the EEA)</text>
 
   <!-- domain legend, mono, bottom-right -->

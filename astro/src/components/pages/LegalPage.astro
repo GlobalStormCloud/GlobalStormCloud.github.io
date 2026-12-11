@@ -1,20 +1,33 @@
 ---
 import ArrowText from '../ArrowText.astro';
 import Layout from '../../layouts/Layout.astro';
-import { getEntry, render } from 'astro:content';
+import { getEntry } from 'astro:content';
+import { analytics } from '../../data/features';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { site } from '../../data/site';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const entry = await getEntry(locale, 'legal');
 if (!entry) throw new Error(`legal.md missing for ${locale}`);
-const { Content } = await render(entry);
+const rendered = entry.rendered?.html;
+if (rendered === undefined) throw new Error(`legal.md for ${locale} has no rendered HTML`);
+/*
+  The policy follows the analytics switch (analytics.ga4Id in data/features.ts), so it never describes a
+  consent bar the built site does not have. In legal.md, alternative blocks sit between HTML comments:
+    <!-- analytics:on -->   kept only while a measurement ID is set
+    <!-- analytics:off -->  kept only while it is empty
+    <!-- analytics:end -->  closes either block
+  The choice is made here, at page build, and not in a Markdown plugin: rendered Markdown is cached between builds.
+*/
+const keep = analytics.ga4Id ? 'on' : 'off';
+const html = rendered.replace(/<!--\s*analytics:(on|off)\s*-->([\s\S]*?)<!--\s*analytics:end\s*-->/g, (_m, kind: string, body: string) => (kind === keep ? body : ''));
+if (/<!--\s*analytics:/.test(html)) throw new Error(`legal.md for ${locale}: unbalanced analytics markers`);
 const s = site[locale];
 ---
 <Layout title={s.meta.legal.title} description={s.meta.legal.desc} locale={locale} path="/legal">
   <article class="wrap legal">
     <p class="mono back"><a href={localizePath('/', locale)}><ArrowText text={s.legal.back} /></a></p>
-    <div class="md"><Content /></div>
+    <div class="md" set:html={html} />
   </article>
 </Layout>
 <style>

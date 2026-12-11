@@ -11,6 +11,8 @@ const s = site[locale].pricing;
 const p = c.pricing;
 const [sup, cus] = p.profiles;
 const contact = localizePath('/company', locale) + '#contact';
+// The topic key preselects the matching option in the contact form (see ContactForm.astro).
+const contactFor = (topic: string) => localizePath('/company', locale) + `?topic=${topic}#contact`;
 
 // Worked example: Supported, 250 devices, own telemetry = 50 × Launch + 200 × Production.
 const launch = parseEur(sup.rows[0].own);
@@ -35,7 +37,7 @@ if (Math.abs(total - published) > 0.001) throw new Error(`Worked example ${total
       <p class="pc__price num">{p.trialPrice}</p>
       <p class="mono pc__unit">{p.trialUnit}</p>
       <p class="pc__d">{p.trialDesc}</p>
-      <a class="btn btn--ghost" href={contact}>{s.trialCta}</a>
+      <a class="btn btn--ghost" href={contactFor('free-trial')}>{s.trialCta}</a>
     </article>
     <article class="card pc">
       <h2 class="legend pc__name">{p.paidTrialName}</h2>
@@ -43,7 +45,7 @@ if (Math.abs(total - published) > 0.001) throw new Error(`Worked example ${total
       <p class="mono pc__unit">{p.paidTrialUnit}</p>
       {p.paidTrialLines.map((l) => <p class="pc__min pc__min--stack mono"><span>{l.label}</span><b>{l.value}</b></p>)}
       <p class="pc__d">{p.paidTrialDesc}</p>
-      <a class="btn btn--ghost" href={contact}>{s.paidTrialCta}</a>
+      <a class="btn btn--ghost" href={contactFor('paid-trial')}>{s.paidTrialCta}</a>
     </article>
     <article class="card pc pc--feat">
       <p class="pc__flag mono"><span class="beacon beacon--ink" aria-hidden="true"></span>{s.featured}</p>
@@ -60,7 +62,7 @@ if (Math.abs(total - published) > 0.001) throw new Error(`Worked example ${total
       <p class="mono pc__unit">{s.launchNoTel}</p>
       <p class="pc__min mono"><span>{cus.minLabel}</span><b>{cus.minValue}</b></p>
       <p class="pc__d">{cus.note} {s.bringupLabel}: {p.bringup[0].price}.</p>
-      <a class="btn btn--ghost" href={contact}>{s.customCta}</a>
+      <a class="btn btn--ghost" href={contactFor('custom-hardware')}>{s.customCta}</a>
     </article>
   </div>
 

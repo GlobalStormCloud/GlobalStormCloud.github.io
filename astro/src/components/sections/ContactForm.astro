@@ -75,6 +75,14 @@ const [failBefore, failAfter = ''] = ec.failure.split(SECURITY_EMAIL);
     var NAMES = ['name', 'email', 'company', 'interest', 'message'];
     var busy = false;
 
+    // A link may name the topic (…/company/?topic=neritic#contact) so the right option is already chosen.
+    // The keys follow the order of contact.interestOptions in data/content.ts, the same in both languages.
+    var TOPICS = ['demo', 'free-trial', 'paid-trial', 'custom-hardware', 'data', 'neritic', 'partnership', 'exploring'];
+    try {
+      var topic = TOPICS.indexOf(new URLSearchParams(location.search).get('topic'));
+      if (topic > -1 && topic < form.elements.interest.options.length) form.elements.interest.selectedIndex = topic;
+    } catch (_) { /* no URLSearchParams: the first option stays selected */ }
+
     function setBusy(on) {
       busy = on; btn.disabled = on;
       btn.setAttribute('aria-busy', on ? 'true' : 'false');

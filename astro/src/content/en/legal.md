@@ -5,7 +5,7 @@ route: legal
 
 # Privacy Policy
 
-Last updated: 21 October 2026
+Last updated: 11 December 2026
 
 ## Who is responsible for your data
 
@@ -21,11 +21,48 @@ For any question about this policy or your data, write to
 
 ## What we collect, and why
 
+<!-- analytics:off -->
+
 ### Nothing, just for visiting
 
 This site sets no cookies, runs no analytics and loads no third-party scripts.
 There is no tracking pixel, no advertising network and no consent prompt,
 because there is nothing to consent to.
+
+<!-- analytics:end -->
+
+<!-- analytics:on -->
+
+### Visitor statistics, only if you agree
+
+On your first visit we ask whether we may count visits with Google Analytics 4.
+Until you answer, and if you decline, nothing is loaded from Google and no
+cookies are set. The site works the same either way. Your answer is remembered
+in your browser's local storage; it is not sent to us. If your browser sends a
+Global Privacy Control signal, we treat that as a "no" and do not ask.
+
+If you agree, your browser loads a script from Google and sets Google Analytics
+cookies (`_ga` and a second cookie whose name starts with `_ga_`, kept for up
+to two years). Through them Google records for us which pages are viewed, which
+page referred the visit, the approximate location (country and city, derived
+from the IP address, which Google Analytics 4 does not store) and the type of
+device and browser. We use this only to see how many people visit the site and
+which pages they read. We do not use it for advertising and we do not combine
+it with form submissions or email.
+
+- **Legal basis:** your consent — Article 6(1)(a) GDPR. Consent is also what
+  allows the cookies to be stored on your device.
+- **Changing your mind:** use "Cookie settings" at the bottom of any page. If
+  you withdraw consent, statistics stop and the Google Analytics cookies of
+  this site are deleted from your browser. Withdrawal does not affect what was
+  collected before it.
+- **Retention:** Google Analytics keeps visit data for up to 14 months.
+- **Scope:** the pages of this website. The documentation at /docs does not
+  load Google Analytics.
+
+There is no advertising network and no tracking pixel on this site.
+
+<!-- analytics:end -->
 
 ### The demo request form
 
@@ -77,6 +114,13 @@ receive or store those logs; GitHub keeps them under its own retention rules.
   contact@globalstorm.cloud. Location: EU and United States.
 - **GitHub, Inc.** — website and documentation hosting (GitHub Pages), including
   request logs with visitor IP addresses. Location: United States.
+
+<!-- analytics:on -->
+
+Google Ireland Limited / Google LLC also provides Google Analytics 4 (visitor
+statistics), only if you agree. Location: EU and United States.
+
+<!-- analytics:end -->
 
 Where data is transferred to the United States, the transfer relies on the
 recipient's certification under the EU–US Data Privacy Framework (Article 45
