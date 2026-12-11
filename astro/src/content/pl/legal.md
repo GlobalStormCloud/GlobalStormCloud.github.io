@@ -9,7 +9,8 @@ Ostatnia aktualizacja: 11 grudnia 2026
 
 ## Kto odpowiada za Twoje dane
 
-Administratorem danych osobowych zbieranych przez tę stronę jest:
+Administratorem danych osobowych zbieranych przez tę stronę oraz przez
+neritic.ai, stronę naszego produktu Neritic AI, jest:
 
 **{{company.name}}**\
 {{company.address}}, {{company.country}}\
@@ -60,8 +61,10 @@ z formularza ani z pocztą.
   na to, co zebrano wcześniej.
 - **Okres przechowywania:** Google Analytics przechowuje dane o odwiedzinach
   do 14 miesięcy.
-- **Zakres:** strony tego serwisu. Dokumentacja pod adresem /docs nie ładuje
-  Google Analytics.
+- **Zakres:** strony tego serwisu oraz serwisu neritic.ai. Każdy z nich pyta
+  osobno i zapamiętuje własną odpowiedź, więc zmienisz ją w „Ustawieniach
+  cookies” tego serwisu, którego dotyczy (na neritic.ai: „Cookie settings”).
+  Dokumentacja pod adresem /docs nie ładuje Google Analytics.
 
 Na tej stronie nie ma sieci reklamowej ani piksela śledzącego.
 

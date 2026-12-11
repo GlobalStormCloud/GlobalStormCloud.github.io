@@ -9,7 +9,8 @@ Last updated: 11 December 2026
 
 ## Who is responsible for your data
 
-The controller of personal data collected through this website is:
+The controller of personal data collected through this website and through
+neritic.ai, the website of our product Neritic AI, is:
 
 **{{company.name}}**\
 {{company.address}}, {{company.country}}\
@@ -57,8 +58,10 @@ it with form submissions or email.
   this site are deleted from your browser. Withdrawal does not affect what was
   collected before it.
 - **Retention:** Google Analytics keeps visit data for up to 14 months.
-- **Scope:** the pages of this website. The documentation at /docs does not
-  load Google Analytics.
+- **Scope:** the pages of this website and of neritic.ai. Each of the two
+  sites asks separately and remembers its own answer, so you change it with
+  "Cookie settings" on the site it concerns. The documentation at /docs does
+  not load Google Analytics.
 
 There is no advertising network and no tracking pixel on this site.
 
