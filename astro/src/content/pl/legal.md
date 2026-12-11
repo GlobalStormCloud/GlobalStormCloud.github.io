@@ -3,7 +3,7 @@ title: 'Polityka prywatności'
 route: legal
 ---
 
-# Polityka Prywatności
+# Polityka prywatności
 
 Ostatnia aktualizacja: 21 października 2026
 

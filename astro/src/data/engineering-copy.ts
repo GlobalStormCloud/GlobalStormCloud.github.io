@@ -28,15 +28,15 @@ export const engCopy: Record<Locale, EngCopy> = {
   pl: {
     form: {
       sending: 'Wysyłanie…',
-      b2b: 'Triale i wyceny są wyłącznie dla firm — wymagana nazwa firmy.',
-      failure: `Coś poszło nie tak — napisz na ${SECURITY_EMAIL}.`,
+      b2b: 'Okresy próbne i wyceny są wyłącznie dla firm. Podaj nazwę firmy.',
+      failure: `Nie udało się wysłać formularza. Napisz na ${SECURITY_EMAIL}.`,
     },
     vuln: {
       toc: 'Zgłoś podatność',
       title: 'Zgłoś podatność',
       lead: `Jeśli odkryjesz podatność w HurricaneOS lub na tej stronie, napisz na ${SECURITY_EMAIL}.`,
       disclosure: 'Opisz ją na tyle dokładnie, by dało się ją odtworzyć, i daj nam rozsądny czas na reakcję, zanim ujawnisz ją publicznie.',
-      machine: 'Ten sam kontakt w formacie maszynowym:',
+      machine: 'Ten sam kontakt w formacie czytelnym dla maszyn:',
     },
   },
 };
