@@ -144,7 +144,7 @@ const en: Content = {
   },
   field: {
     eyebrow: 'Field Report',
-    title: "Running in a ship's engine room, at sea, since June",
+    title: "Running in a ship's engine room, at sea",
     narrative: [
       'An engine room is a deliberately unkind place to put a computer. Sustained vibration from a running diesel, heat with nowhere to go, salt in the air, and power that comes and goes with the engine rather than with anyone\'s permission.',
       'The unit reads the engine\'s own CAN bus, a second CAN vibration sensor mounted on the block, and NMEA 0183 navigation data from the ship\'s instruments. It buffers locally and reconciles with the cloud when there is a link — which at sea there frequently is not.',
@@ -310,7 +310,7 @@ const en: Content = {
   compliance: { eyebrow: 'Compliance', title: 'HurricaneOS and EU regulation', desc: 'Three EU regimes touch connected devices, and which one binds you depends on what you do. A good-faith technical mapping, not legal advice.', cta: 'Talk to us' },
   teasers: {
     architecture: { title: "What's actually on the device", link: 'See the full architecture →' },
-    field: { eyebrow: 'Field Report', title: 'Running in a ship\'s engine room, at sea, since June', caption: 'In service at sea since June 2026 on the STS Kapitan Głowacki.', link: 'Read the field report →' },
+    field: { eyebrow: 'Field Report', title: 'Running in a ship\'s engine room, at sea', caption: 'In service at sea since June 2026 on the STS Kapitan Głowacki.', link: 'Read the field report →' },
     pricing: { eyebrow: 'Pricing', title: 'Free 1-month trial.', desc: 'Start free on a board we already certify for a month, or take a 3-month paid trial on a leased unit from our hardware partner. A supported fleet of 10 devices is €300/mo; 250 devices, €375/mo (your own telemetry).', link: 'See full pricing →' },
     closing: { eyebrow: 'Get Started', title: 'See HurricaneOS in action', desc: 'Book a 30-minute demo, or ask about a trial on a board we certify or a leased unit. No commitment to talk.' },
   },
@@ -410,7 +410,7 @@ const pl: Content = {
   },
   field: {
     eyebrow: 'Raport z terenu',
-    title: 'Pracuje w maszynowni żaglowca, na morzu, od czerwca',
+    title: 'Pracuje w maszynowni żaglowca, na morzu',
     narrative: [
       'Maszynownia to z natury nieprzyjazne miejsce dla komputera. Ciągłe wibracje pracującego diesla, ciepło, które nie ma gdzie ujść, sól w powietrzu i zasilanie, które pojawia się i znika razem z silnikiem, a nie wtedy, gdy ktoś na to pozwoli.',
       'Urządzenie odczytuje magistralę CAN silnika, drugi czujnik wibracji na CAN zamontowany na bloku silnika oraz dane nawigacyjne NMEA 0183 z przyrządów statku. Dane buforuje lokalnie i uzgadnia stan z chmurą, gdy jest łączność, a na morzu często jej nie ma.',
@@ -568,7 +568,7 @@ const pl: Content = {
   compliance: { eyebrow: 'Zgodność', title: 'HurricaneOS a regulacje UE', desc: 'Urządzeń podłączonych do sieci dotyczą trzy unijne regulacje, a to, która wiąże Ciebie, zależy od Twojej roli. To mapowanie techniczne sporządzone w dobrej wierze, a nie porada prawna.', cta: 'Porozmawiajmy' },
   teasers: {
     architecture: { title: 'Co naprawdę znajduje się na urządzeniu', link: 'Zobacz pełną architekturę →' },
-    field: { eyebrow: 'Raport z terenu', title: 'Pracuje w maszynowni żaglowca, na morzu, od czerwca', caption: 'Na morzu od czerwca 2026 na STS Kapitan Głowacki.', link: 'Przeczytaj raport z terenu →' },
+    field: { eyebrow: 'Raport z terenu', title: 'Pracuje w maszynowni żaglowca, na morzu', caption: 'Na morzu od czerwca 2026 na STS Kapitan Głowacki.', link: 'Przeczytaj raport z terenu →' },
     pricing: { eyebrow: 'Cennik', title: 'Bezpłatny miesięczny okres próbny.', desc: 'Zacznij bezpłatnie, przez miesiąc, na płycie, którą już certyfikujemy, albo wybierz 3-miesięczny płatny okres próbny na urządzeniu wziętym w najem od naszego partnera sprzętowego. Wspierana flota 10 urządzeń to 300 €/mies., a 250 urządzeń to 375 €/mies. (przy własnej telemetrii).', link: 'Zobacz pełny cennik →' },
     closing: { eyebrow: 'Zacznij', title: 'Zobacz HurricaneOS w działaniu', desc: 'Umów 30-minutowe demo albo zapytaj o okres próbny na płycie, którą certyfikujemy, lub na urządzeniu w najmie. Rozmowa do niczego nie zobowiązuje.' },
   },
