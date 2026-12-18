@@ -6,6 +6,8 @@ import Pillars from '../sections/Pillars.astro';
 import DiagramSection from '../sections/DiagramSection.astro';
 import Console from '../sections/Console.astro';
 import Hardware from '../sections/Hardware.astro';
+import DeployOptions from '../sections/DeployOptions.astro';
+import OwnBuild from '../sections/OwnBuild.astro';
 import Compare from '../sections/Compare.astro';
 import CtaBand from '../sections/CtaBand.astro';
 import InlineCta from '../sections/InlineCta.astro';
@@ -21,14 +23,16 @@ const m = site[locale].meta.platform;
 ---
 <Layout title={m.title} description={m.desc} locale={locale} path="/platform">
   <PageHead eyebrow={c.platform.eyebrow} title={c.platform.title} desc={c.platform.desc} beacon />
-  <PageRail locale={locale} items={platformRail(locale)} cta={c.hero.cta} />
+  <PageRail locale={locale} items={platformRail(locale)} cta={c.hero.cta} dense />
   <Pillars c={c} locale={locale} full><InlineCta c={c} locale={locale} /></Pillars>
   <BootFeature locale={locale} />
   <DiagramSection c={c} locale={locale} kind="anatomy" />
   <DiagramSection c={c} locale={locale} kind="update" />
   <DiagramSection c={c} locale={locale} kind="pipeline" />
   <Console c={c} locale={locale} />
+  <DeployOptions c={c} locale={locale} />
   <Hardware c={c} locale={locale} full />
+  <OwnBuild c={c} locale={locale} />
   <Compare c={c} locale={locale} />
   <CtaBand c={c} locale={locale} />
 </Layout>

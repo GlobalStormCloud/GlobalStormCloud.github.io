@@ -19,7 +19,7 @@ export interface Site {
     fallback: string; fallbackLink: string; playLabel: string;
     points: { term: string; text: string }[];
   };
-  sections: Record<'pillars' | 'architecture' | 'update' | 'pipeline' | 'console' | 'hardware' | 'compare' | 'field' | 'pricing' | 'cta' | 'facts' | 'people' | 'contact' | 'faq', string>;
+  sections: Record<'pillars' | 'architecture' | 'update' | 'pipeline' | 'console' | 'deploy' | 'hardware' | 'ownBuild' | 'compare' | 'field' | 'pricing' | 'cta' | 'facts' | 'people' | 'contact' | 'faq', string>;
   pillarsMore: string;
   field: { tag: string; unit: string; inService: string; engineAlt: string; shipAlt: string; deviceAlt: string; quoteLead: string };
   hardware: { photoAlts: string[]; photoCaption: string; photoTag: string; recHeader: string; recRows: { label: string; value: string }[]; recProfile: string; recNote: string; moreLink: string };
@@ -100,7 +100,7 @@ const en: Site = {
   },
   sections: {
     pillars: '01 / Platform', architecture: '02 / On the device', update: '03 / OS updates', pipeline: '04 / Delivery',
-    console: '05 / Control plane', hardware: '06 / Hardware', compare: '07 / Alternatives', field: 'Field report',
+    console: '05 / Control plane', deploy: '06 / Deployment options', hardware: '07 / Hardware', ownBuild: '08 / Your own build', compare: '09 / Alternatives', field: 'Field report',
     pricing: 'Pricing', cta: 'Get started', facts: 'Company record', people: 'Founders', contact: 'Contact', faq: 'FAQ',
   },
   pillarsMore: 'How the platform works →',
@@ -255,7 +255,7 @@ const pl: Site = {
   },
   sections: {
     pillars: '01 / Platforma', architecture: '02 / Na urządzeniu', update: '03 / Aktualizacje OS', pipeline: '04 / Dostarczanie',
-    console: '05 / Warstwa sterowania', hardware: '06 / Sprzęt', compare: '07 / Alternatywy', field: 'Raport z terenu',
+    console: '05 / Warstwa sterowania', deploy: '06 / Warianty wdrożenia', hardware: '07 / Sprzęt', ownBuild: '08 / Własny system', compare: '09 / Alternatywy', field: 'Raport z terenu',
     pricing: 'Cennik', cta: 'Zacznij', facts: 'Dane firmy', people: 'Założyciele', contact: 'Kontakt', faq: 'FAQ',
   },
   pillarsMore: 'Jak działa platforma →',
