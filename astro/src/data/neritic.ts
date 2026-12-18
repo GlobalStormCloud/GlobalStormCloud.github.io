@@ -14,8 +14,9 @@ export const neritic: Record<Locale, NeriticCopy> = {
     line: 'Your machines already show when something’s changing. Neritic AI helps you see it.',
     points: [
       'It learns what normal looks like for each of your machines, from their own data.',
-      'Nothing to build or train for each machine. Setup is simple.',
-      'When one starts to drift, you hear about it early, so you can plan the maintenance.',
+      'Nothing to build or train for each machine. We set it up with you in one remote session.',
+      'When one starts to drift, you hear from us early, so you can plan the maintenance.',
+      'It runs with HurricaneOS: the device at the machine collects the data, and Neritic AI reads it.',
     ],
     linkLabel: 'neritic.ai',
     linkHref: 'https://neritic.ai/',
@@ -26,8 +27,9 @@ export const neritic: Record<Locale, NeriticCopy> = {
     line: 'Twoje maszyny już pokazują, kiedy coś się zmienia. Neritic AI pomaga to zobaczyć.',
     points: [
       'Uczy się, jak wygląda normalna praca każdej z Twoich maszyn, na podstawie jej własnych danych.',
-      'Nic nie trzeba budować ani trenować osobno dla każdej maszyny. Konfiguracja jest prosta.',
-      'Gdy któraś zaczyna pracować inaczej niż zwykle, dowiadujesz się o tym wcześnie i możesz zaplanować konserwację.',
+      'Nic nie trzeba budować ani trenować osobno dla każdej maszyny. Konfigurujemy wszystko razem z Tobą podczas jednej zdalnej sesji.',
+      'Gdy któraś zaczyna pracować inaczej niż zwykle, wcześnie dajemy Ci znać i możesz zaplanować konserwację.',
+      'Działa razem z HurricaneOS: urządzenie przy maszynie zbiera dane, a Neritic AI je analizuje.',
     ],
     linkLabel: 'neritic.ai',
     linkHref: 'https://neritic.ai/',

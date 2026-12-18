@@ -1,0 +1,53 @@
+---
+// "Your own build": what a self-built Linux image leaves the customer to own, and what HurricaneOS covers.
+// Platform page only, between Hardware and Compare. All wording comes from content.ts (ownBuild); the short
+// answer under each item restates copy that is already on this page, it adds no new claim.
+import type { Locale } from '../../i18n/ui';
+import type { Content } from '../../data/content';
+import { site } from '../../data/site';
+interface Props { c: Content; locale: Locale; }
+const { c, locale } = Astro.props;
+const s = site[locale];
+const o = c.ownBuild;
+---
+<section class="band wrap" id="own-build" aria-labelledby="ob-h">
+  <div class="head">
+    <div>
+      <p class="index">{s.sections.ownBuild}</p>
+      <h2 id="ob-h">{o.title}</h2>
+    </div>
+    <p class="lead">{o.desc}</p>
+  </div>
+  <div class="ob">
+    <p class="legend ob__label">{o.listLabel}</p>
+    <ol role="list" class="ob__list">
+      {o.items.map((it, i) => (
+        <li class="ob__item reveal">
+          <p class="mono ob__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+          <div>
+            <h3>{it.title}</h3>
+            <p class="ob__d">{it.desc}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <!-- After the list in the source, so on one column it closes the list; on two columns it sits under the label. -->
+    <p class="ob__closing">{o.closing}</p>
+  </div>
+</section>
+<style>
+  .ob { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 0 32px; align-items: start; border-top: 1px solid var(--ink); }
+  .ob__label { grid-column: 1; grid-row: 1; padding-top: 24px; color: var(--steel-deep); max-width: 18em; }
+  .ob__list { grid-column: 2; grid-row: 1 / span 2; }
+  .ob__closing { grid-column: 1; grid-row: 2; margin-top: 18px; max-width: 14em; font-family: var(--f-display); font-size: clamp(22px, 1.1rem + 0.9vw, 30px); line-height: 1.2; font-weight: 600; color: var(--ink); }
+  .ob__item { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 12px; padding: 20px 0 22px; border-bottom: 1px solid var(--alloy); }
+  .ob__n { color: var(--steel); padding-top: 4px; }
+  .ob__d { margin-top: 6px; color: var(--steel); font-size: 16px; max-width: 40em; }
+  @media (min-width: 861px) { :lang(pl) .ob { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } }
+  @media (max-width: 860px) {
+    .ob { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .ob__label, .ob__list, .ob__closing { grid-column: 1; grid-row: auto; }
+    .ob__label { padding-bottom: 8px; }
+    .ob__closing { max-width: none; margin-top: 24px; }
+  }
+</style>
