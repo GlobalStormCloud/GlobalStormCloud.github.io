@@ -1,6 +1,6 @@
 ---
 // The HurricaneOS boot recording (one self-hosted copy: /media/hurricaneos-boot.webm,
-// 830×324 VP8, 13.7 s, ~285 KB). Poster = the legible final frame (login banner).
+// 830×324 VP8, 7.6 s, ~203 KB; it ends at the login prompt). Poster = a legible frame of the boot log.
 // Hygiene: muted + playsinline + preload="none" (nothing downloads until play),
 // native controls, text fallback. 'feature' plays when scrolled into view unless the
 // visitor prefers reduced motion; 'accent' never autoplays — click to play only.
@@ -12,7 +12,7 @@ const { locale, variant = 'feature' } = Astro.props;
 const b = site[locale].boot;
 const hh = site[locale].hero;
 const src = '/media/hurricaneos-boot.webm';
-const poster = '/media/hurricaneos-boot-poster.jpg';
+const poster = '/media/hurricaneos-boot-poster.webp';
 ---
 <div class:list={['console', `console--${variant}`]}>
   <div class="console__bar">
@@ -57,7 +57,7 @@ const poster = '/media/hurricaneos-boot-poster.jpg';
   .console__meta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; padding: 11px 15px; background: var(--graphite); border-top: 1px solid var(--rule-dark); color: var(--mist); font-size: 12px; }
   .console__flow { color: var(--paper); }
   .console__sep { color: var(--rule-dark); }
-  @media (max-width: 600px) { .console__meta { gap: 4px 14px; } .console__sep { display: none; } }
+  @media (max-width: 600px) { .console__meta { gap: 4px 14px; } .console__sep { display: none; } .console__video { aspect-ratio: 16 / 10; object-fit: cover; object-position: left center; } }
 </style>
 
 <script is:inline>

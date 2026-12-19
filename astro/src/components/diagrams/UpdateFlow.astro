@@ -36,7 +36,7 @@ const u = d.update;
     </li>
   </ol>
   <p class="data mono">{u.dataNote}</p>
-  <p class="mono dg__note">{d.note}</p>
+  <p class="mono dg__note">{d.note} <a href="/docs/">{d.noteLink}</a></p>
 </figure>
 
 <style>
@@ -67,6 +67,7 @@ const u = d.update;
   .out__row--key .out__box { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .data { margin-top: 24px; padding: 12px 16px; border: 1px dashed var(--steel); border-radius: var(--r-2); color: var(--steel); font-size: 13px; background-image: repeating-linear-gradient(135deg, transparent 0 7px, rgba(198, 203, 209, 0.45) 7px 8px); }
   .dg__note { margin-top: 14px; color: var(--steel); font-size: 12px; }
+  .dg__note a { display: inline-block; padding-block: 6px; }
   @media (max-width: 1000px) {
     .flow { grid-template-columns: minmax(0, 1fr); gap: 30px 0; }
     .step::after { top: auto; bottom: -25px; right: auto; left: 30px; width: 1px; height: 20px; }

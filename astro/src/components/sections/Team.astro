@@ -12,7 +12,8 @@ const t = c.team;
 const isPartner = (v: string) => v.startsWith('PwC');
 const facts = [...t.facts].sort((a, b) => Number(isPartner(b.value)) - Number(isPartner(a.value)));
 // Existing team portraits, used unchanged (256 × 256 source files, shown at ≤ 160 CSS px).
-const photos: Record<string, string> = { Wojtek: '/img/team/wojtek.jpg', Mohsen: '/img/team/mohsen.jpg' };
+// Keyed by LinkedIn address, which is the same in both languages (names are display text).
+const photos: Record<string, string> = { 'https://www.linkedin.com/in/wojciech-zydecki': '/img/team/wojtek.webp', 'https://www.linkedin.com/in/mohsen-shaali-91031268': '/img/team/mohsen.webp' };
 ---
 <section class="wrap team" aria-labelledby="facts-h">
   <div class="team__grid">
@@ -25,7 +26,7 @@ const photos: Record<string, string> = { Wojtek: '/img/team/wojtek.jpg', Mohsen:
       <ul role="list" class="people__list">
         {t.people.map((p) => (
           <li class="person">
-            <img src={photos[p.name]} width="256" height="256" alt={p.name} loading="lazy" decoding="async" />
+            <img src={photos[p.linkedin]} width="256" height="256" alt={p.name} loading="lazy" decoding="async" />
             <div>
               <h3>{p.name}</h3>
               <p class="mono person__role">{p.role}</p>

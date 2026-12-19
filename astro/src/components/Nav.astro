@@ -57,7 +57,6 @@ const canonical = path.replace(/^\/pl(?=\/|$)/, '').replace(/(.)\/$/, '$1') || '
         })}{showNeriticLink && <li><a class="neritic-link" href={n.linkHref} rel="noopener"><span class="h3">{n.name}<span class="sr-only"> ({n.linkLabel})</span></span><Arrow dir="up-right" /></a></li>}
       </ul>
       <div class="nav__sheet-foot">
-        <a class="btn btn--primary" href={localizePath('/company', locale) + '#contact'}>{t.navCta}<Arrow /></a>
         <a class="btn btn--ghost" href={alt} hreflang={other} lang={other}>{t.localeSwitch}</a>
       </div>
     </div>

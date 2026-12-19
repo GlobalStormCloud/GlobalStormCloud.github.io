@@ -1,10 +1,10 @@
 ---
 title: 5. Advanced & custom options
-description: Customizations Global Storm can tailor per customer — alternative device identifiers, secure network boot, managed telemetry & data-lake solutions, and custom kernel drivers.
+description: Customizations Global Storm can tailor per customer — alternative device identifiers, secure network boot, managed telemetry & data-lake solutions, custom kernel drivers, your own root of trust, an on-premises control plane, and offline updates.
 ---
 
 The standard image is flashed in full to the device (sections 3–4). For customers with specialised hardware or heightened security
-needs, Global Storm can tailor these behaviours. Both options below are customizations —
+needs, Global Storm can tailor these behaviours. The options below are customizations —
 they are not part of the standard image and are scoped and delivered per customer
 requirements.
 
@@ -20,7 +20,7 @@ Standard provisioning uses device pre-registration. Alternative identifier schem
 
 ## 5.2 Secure network boot (minimal bootloader + remote image pull)
 
-For high-security or physically exposed deployments, Global Storm can provide a hardened boot mode in which the device obtains a verified operating system from the platform at boot rather than storing it locally. Scoped per customer; details are provided in the onboarding pack.
+For high-security or physically exposed deployments, Global Storm can provide a hardened boot mode in which the device obtains a verified operating system from the platform at boot rather than storing it locally. Our website calls this mode secure swap. The device needs a reachable network at every start. Scoped per customer; details are provided in the onboarding pack.
 
 :::note
 This is a specialised, security-hardened boot mode delivered as a customization.
@@ -75,4 +75,39 @@ necessary drivers and support into your device program.
 The standard image ships only the minimal drivers for your target. Additional drivers
 and hardware-integration features (including status-LED behaviour) are delivered as a
 build customization, scoped to your requirements.
+:::
+
+## 5.5 Your own root of trust
+
+By default the platform's keys are managed by Global Storm. Where the keys have to be yours,
+the operating system and your applications can be signed with your own certificate
+authority. The operating system then boots only on hardware that carries your certificate,
+and your applications run only on your operating system. They can also be locked to
+specific devices.
+
+:::note
+A customer-owned root of trust is a customization, agreed and set up per project.
+:::
+
+## 5.6 On-premises control plane
+
+The standard service runs the control plane and your private registry in Global Storm's
+cloud (sections 7–14). For closed networks, both can run on infrastructure you provide
+instead. The dashboard and the Git workflow in this documentation stay the same; where they
+are hosted changes.
+
+:::note
+An on-premises control plane is a customization, agreed and set up per project. Tell us
+what your network allows and we scope it with you.
+:::
+
+## 5.7 Offline updates
+
+Devices that never see a network can be updated without one. You build an update package,
+put it on an encrypted USB key and insert it into the device. The device checks the
+signature, then updates its applications or the whole operating system. A USB key the
+device does not expect is neither mounted nor recognised.
+
+:::note
+Offline updates are a customization, agreed and set up per project.
 :::

@@ -34,8 +34,8 @@ export default defineConfig({
     sitemap({
       // EN/PL alternates (xhtml:link) in the sitemap, matching the page-level hreflang.
       i18n: { defaultLocale: 'en', locales: { en: 'en', pl: 'pl' } },
-      // Keep out what robots.txt disallows or the page marks noindex: privacy policy, status placeholder, 404.
-      filter: (page) => !/\/(legal|status|404)\/?$/.test(page),
+      // Keep out what robots.txt disallows or the page marks noindex: privacy policy, 404.
+      filter: (page) => !/\/(legal|404)\/?$/.test(page),
     }),
     // Non-breaking spaces in Polish amounts ("300 €", "2 500") so prices never wrap mid-amount.
     plTypography(),

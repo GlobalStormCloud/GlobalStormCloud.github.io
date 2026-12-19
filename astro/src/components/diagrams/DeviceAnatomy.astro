@@ -24,7 +24,7 @@ const weights = [1, 2.2, 2.2, 3.4];
   </div>
 
   <div class="device">
-    <p class="legend device__legend">{locale === 'pl' ? 'Urządzenie edge' : 'Edge device'}</p>
+    <p class="legend device__legend">{locale === 'pl' ? 'Urządzenie brzegowe' : 'Edge device'}</p>
 
     <div class="node node--runtime">
       <span class="node__name">{a.runtime.name}</span>
@@ -56,7 +56,7 @@ const weights = [1, 2.2, 2.2, 3.4];
       <p class="mono disk__grow"><svg viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5h36M31 1l5 4-5 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Data — {a.growsNote}</p>
     </div>
   </div>
-  <p class="mono dg__note">{d.note}</p>
+  <p class="mono dg__note">{d.note} <a href="/docs/">{d.noteLink}</a></p>
 </figure>
 
 <style>
@@ -94,6 +94,7 @@ const weights = [1, 2.2, 2.2, 3.4];
   .disk__grow { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: var(--sub); font-size: 13px; justify-content: flex-end; }
   .disk__grow svg { width: 40px; height: 10px; flex: none; }
   .dg__note { margin-top: 14px; color: var(--sub); font-size: 12px; }
+  .dg__note a { display: inline-block; padding-block: 6px; }
   @media (max-width: 860px) {
     .device { grid-template-columns: minmax(0, 1fr); padding: 44px 16px 16px; }
     .node--tpm, .disk, .node--runtime { grid-column: 1; grid-row: auto; }

@@ -10,14 +10,13 @@
 import type { Locale } from '../i18n/ui';
 
 export interface Site {
-  meta: Record<'home' | 'platform' | 'pricing' | 'compliance' | 'company' | 'legal' | 'notFound' | 'status', { title: string; desc: string }>;
+  meta: Record<'home' | 'platform' | 'pricing' | 'compliance' | 'company' | 'legal' | 'notFound', { title: string; desc: string }>;
   nav: { menu: string; close: string; home: string; lang: string };
   hero: { productAlt: string; capTitle: string; capLine: string; fromPrice: string; posterAlt: string; lamp: string; watch: string; metaFlow: string; metaUnedited: string; metaReal: string; metaVm: string; consoleCap: string };
   boot: {
     homeIndex: string; homeTitle: string; homeCaption: string; homeLink: string;
     index: string; title: string; desc: string; frameLabel: string; caption: string;
     fallback: string; fallbackLink: string; playLabel: string;
-    points: { term: string; text: string }[];
   };
   sections: Record<'pillars' | 'architecture' | 'update' | 'pipeline' | 'console' | 'deploy' | 'hardware' | 'ownBuild' | 'compare' | 'field' | 'pricing' | 'cta' | 'facts' | 'people' | 'contact' | 'faq', string>;
   pillarsMore: string;
@@ -27,7 +26,7 @@ export interface Site {
   teaser: { pricingLink: string; archLink: string; trial: string; supported: string; custom: string; minimum: string; terms: string };
   people: { linkedin: string };
   diagrams: {
-    note: string;
+    note: string; noteLink: string;
     anatomy: {
       title: string; desc: string; disk: string; growsNote: string;
       parts: { name: string; role: string; meta: string }[];
@@ -50,8 +49,7 @@ export interface Site {
   };
   legal: { back: string };
   notFound: { title: string; desc: string; home: string };
-  status: { eyebrow: string; title: string; desc: string; stateLabel: string; stateValue: string; note: string; back: string };
-  footerLinks: { docs: string; status: string };
+  footerLinks: { docs: string };
   trust2: { eyebrow: string; items: string[]; link: string };
   contactSteps: { title: string; items: string[] };
 }
@@ -65,7 +63,6 @@ const en: Site = {
     company: { title: 'HurricaneOS edge OS, built in Poland', desc: 'Global Storm sp. z o.o., Warsaw — the engineers behind HurricaneOS. Book a demo.' },
     legal: { title: 'Privacy Policy', desc: 'How Global Storm handles personal data collected through this website.' },
     notFound: { title: 'Page not found', desc: 'The page you were looking for does not exist.' },
-    status: { title: 'Status', desc: 'Status page for the HurricaneOS control plane — coming soon.' },
   },
   nav: { menu: 'Menu', close: 'Close', home: 'Global Storm — home', lang: 'Language' },
   hero: {
@@ -73,30 +70,25 @@ const en: Site = {
     capTitle: 'GSE-3 · bespoke enclosure for special projects (MVP-stage)',
     capLine: 'HurricaneOS also runs on x86-64 and supported ARM boards with TPM 2.0',
     fromPrice: 'From {price} / active device / month · €300/mo minimum · EUR, excl. VAT · B2B',
-    posterAlt: 'HurricaneOS console at the login prompt after a complete boot',
+    posterAlt: 'HurricaneOS console near the end of its boot, with services starting',
     lamp: 'online',
-    watch: 'Watch it boot · 14s',
-    metaFlow: 'boot → login → online',
+    watch: 'Watch it boot · 8s',
+    metaFlow: 'boot → login prompt',
     metaUnedited: 'unedited',
     metaReal: 'real recording',
     metaVm: 'recorded in a VM',
     consoleCap: 'A complete HurricaneOS start-up — bootloader to login prompt. After enrolment the fleet is managed: no SSH, no console, no site visit. Local console of the recording VM; production devices expose no management interface.',
   },
   boot: {
-    homeIndex: 'Console', homeTitle: 'A real boot, start to login.', homeCaption: 'boot → login → online',
+    homeIndex: 'Console', homeTitle: 'A real boot, start to login.', homeCaption: 'boot → login prompt',
     homeLink: 'Watch the full boot on Platform →',
     index: '01 / Boot', title: 'Watch it boot.',
-    desc: 'The console output of a complete HurricaneOS start-up, from the bootloader to the login prompt. Unedited, 14 seconds.',
+    desc: 'The console output of a complete HurricaneOS start-up, from the bootloader to the login prompt. Unedited, 8 seconds.',
     frameLabel: 'tty1 · hurricaneos · boot',
     caption: 'Console capture of a HurricaneOS boot, recorded in a virtual machine. Muted.',
     fallback: 'Your browser cannot play this video. It shows the HurricaneOS console start-up ending at the login prompt.',
-    fallbackLink: 'Download the recording (WebM, 285 KB)',
+    fallbackLink: 'Download the recording (WebM, 203 KB)',
     playLabel: 'Play the HurricaneOS boot recording',
-    points: [
-      { term: 'Two OS slots.', text: 'The bootloader chooses between Root A and Root B. A new operating system is written to the standby slot; if it fails to boot, the device falls back to the previous one automatically.' },
-      { term: 'Identity in hardware.', text: 'At first boot the device generates its private key inside the TPM 2.0. The key never leaves the chip, so the device cannot be cloned.' },
-      { term: 'Locked down by default.', text: 'Deny-by-default firewall, isolated containers, and serial/COM and other I/O interfaces disabled until a capability is granted.' },
-    ],
   },
   sections: {
     pillars: '01 / Platform', architecture: '02 / On the device', update: '03 / OS updates', pipeline: '04 / Delivery',
@@ -113,11 +105,11 @@ const en: Site = {
   },
   hardware: {
     photoAlts: ['GSE-3 enclosure, connector side: M12 and FAKRA connectors on an anodised panel', 'GSE-3 enclosure standing on end, showing the cooling fins and connector column'],
-    photoCaption: 'Route 03 · GSE-3, a bespoke build for special projects — MVP-stage, not a certified catalogue product.',
+    photoCaption: 'Route 03 · GSE-3, a bespoke build for special projects.',
     photoTag: '03 · In-house · bespoke',
     recHeader: 'Recommended route',
     recRows: [
-      { label: 'Status', value: 'Certified off-the-shelf, validated against the OS' },
+      { label: 'Status', value: 'Off-the-shelf, validated against the OS' },
       { label: 'Range', value: 'Industrial gateways · vision nodes · DIN-rail compute · vehicle units' },
       { label: 'Requires', value: 'UEFI firmware · TPM 2.0' },
     ],
@@ -139,14 +131,14 @@ const en: Site = {
   teaser: { pricingLink: 'See full pricing →', archLink: 'See the full architecture →', trial: 'Free trial', supported: 'Supported profile, from', custom: 'Custom profile, from', minimum: 'min.', terms: 'Terms' },
   people: { linkedin: 'LinkedIn profile of' },
   diagrams: {
-    note: 'Drawn from the HurricaneOS user manual.',
+    note: 'Drawn from the HurricaneOS user manual.', noteLink: 'Read the documentation →',
     anatomy: {
       title: "What's on the device",
       desc: 'Every image carries the same four partitions. The TPM holds the identity; the runtime only grants what an application declares.',
-      disk: 'Disk · eMMC or NVMe/SSD · ≥ 16 GB',
+      disk: 'Disk · eMMC or NVMe/SSD · ≥ 16 GB · encrypted by default',
       growsNote: 'expands to fill the disk on first boot',
       parts: [
-        { name: 'EFI', role: 'Bootloader', meta: 'selects slot A or B' },
+        { name: 'EFI', role: 'Bootloader', meta: 'secure boot · selects slot A or B' },
         { name: 'Root A', role: 'Operating system', meta: 'running' },
         { name: 'Root B', role: 'Operating system', meta: 'standby — next OS update' },
         { name: 'Data', role: 'Apps, images, identity', meta: 'survives OS updates' },
@@ -158,7 +150,7 @@ const en: Site = {
     },
     update: {
       title: 'An OS update that falls back instead of bricking',
-      desc: 'Operating-system updates are delivered over the air by Global Storm only. Application data is never touched.',
+      desc: 'In the managed service, operating-system updates are delivered over the air, by Global Storm only. Application data is never touched.',
       steps: [
         { k: '1', name: 'OTA image arrives', meta: 'delivered by Global Storm' },
         { k: '2', name: 'Written to the standby slot', meta: 'running slot untouched' },
@@ -186,16 +178,7 @@ const en: Site = {
   },
   legal: { back: '← Back to home' },
   notFound: { title: 'Page not found', desc: 'The page you were looking for does not exist.', home: 'Go to the home page →' },
-  status: {
-    eyebrow: 'System status',
-    title: 'Status',
-    desc: 'A live status page for the HurricaneOS control plane is on the way. In the meantime, incidents and planned maintenance are communicated directly to customers.',
-    stateLabel: 'Status page',
-    stateValue: 'Coming soon',
-    note: 'For an operational issue affecting your fleet, contact us and we will respond directly.',
-    back: '← Back to home',
-  },
-  footerLinks: { docs: 'Documentation', status: 'Status' },
+  footerLinks: { docs: 'Documentation' },
   trust2: {
     eyebrow: 'Evidence for buyers',
     items: ['CRA & RED mapping — technical pack under NDA', 'CVE scan results for every build — in your dashboard'],
@@ -214,13 +197,12 @@ const en: Site = {
 const pl: Site = {
   meta: {
     home: { title: 'Zarządzany, niezmienny system edge', desc: 'HurricaneOS to w pełni zarządzany, niezmienny system operacyjny dla flot urządzeń brzegowych x86 i ARM. Dostawca z UE, hostowane w UE (w ramach EOG).' },
-    platform: { title: 'Platforma HurricaneOS — niezmienny system dla flot edge', desc: 'Jak działa HurricaneOS: dwa sloty systemu (A/B) z automatycznym powrotem do poprzedniej wersji, tożsamość sprzętowa w TPM 2.0 i potok od Gita do floty ze skanem CVE.' },
+    platform: { title: 'Platforma HurricaneOS — niezmienny system dla flot edge', desc: 'Jak działa HurricaneOS: dwa sloty systemu (A/B) z automatycznym powrotem, tożsamość sprzętowa w TPM 2.0 i potok od Gita do floty ze skanem CVE.' },
     pricing: { title: 'Cennik', desc: 'Ceny HurricaneOS za aktywne urządzenie miesięcznie, na profil sprzętowy. Bezpłatny miesięczny okres próbny. EUR bez VAT, dla firm.' },
     compliance: { title: 'Zgodność', desc: 'Mapowanie techniczne HurricaneOS na wymagania NIS2, aktu delegowanego do RED i Cyber Resilience Act, sporządzone w dobrej wierze.' },
     company: { title: 'Twórca HurricaneOS z Polski', desc: 'Global Storm sp. z o.o., Warszawa: zespół inżynierów, który tworzy HurricaneOS. Umów demo.' },
     legal: { title: 'Polityka prywatności', desc: 'Jak Global Storm przetwarza dane osobowe zbierane przez tę stronę.' },
     notFound: { title: 'Nie znaleziono strony', desc: 'Strona, której szukasz, nie istnieje.' },
-    status: { title: 'Status', desc: 'Strona statusu warstwy sterowania HurricaneOS — wkrótce.' },
   },
   nav: { menu: 'Menu', close: 'Zamknij', home: 'Global Storm — strona główna', lang: 'Język' },
   hero: {
@@ -228,30 +210,25 @@ const pl: Site = {
     capTitle: 'GSE-3 · obudowa na zamówienie do projektów specjalnych (faza MVP)',
     capLine: 'HurricaneOS działa też na x86-64 i wspieranych płytach ARM z TPM 2.0',
     fromPrice: 'Od {price} / aktywne urządzenie / miesiąc · minimum 300 €/mies. · EUR, bez VAT · B2B',
-    posterAlt: 'Konsola HurricaneOS na ekranie logowania po pełnym rozruchu',
+    posterAlt: 'Konsola HurricaneOS pod koniec rozruchu, w trakcie uruchamiania usług',
     lamp: 'online',
-    watch: 'Zobacz rozruch · 14 s',
-    metaFlow: 'rozruch → logowanie → online',
+    watch: 'Zobacz rozruch · 8 s',
+    metaFlow: 'rozruch → ekran logowania',
     metaUnedited: 'bez montażu',
     metaReal: 'prawdziwe nagranie',
     metaVm: 'nagrane w maszynie wirtualnej',
     consoleCap: 'Pełne uruchomienie HurricaneOS, od bootloadera do ekranu logowania. Po wdrożeniu flotą zajmujemy się my: bez SSH, bez konsoli, bez wyjazdu w teren. Na nagraniu widać lokalną konsolę maszyny wirtualnej; urządzenia produkcyjne nie udostępniają interfejsu zarządzania.',
   },
   boot: {
-    homeIndex: 'Konsola', homeTitle: 'Prawdziwy rozruch, aż do logowania.', homeCaption: 'rozruch → logowanie → online',
+    homeIndex: 'Konsola', homeTitle: 'Prawdziwy rozruch, aż do logowania.', homeCaption: 'rozruch → ekran logowania',
     homeLink: 'Zobacz pełny rozruch na stronie Platforma →',
     index: '01 / Rozruch', title: 'Zobacz, jak się uruchamia.',
-    desc: 'Zapis konsoli z pełnego uruchomienia HurricaneOS, od bootloadera do ekranu logowania. Bez montażu, 14 sekund.',
+    desc: 'Zapis konsoli z pełnego uruchomienia HurricaneOS, od bootloadera do ekranu logowania. Bez montażu, 8 sekund.',
     frameLabel: 'tty1 · hurricaneos · rozruch',
     caption: 'Zapis konsoli rozruchu HurricaneOS, nagrany w maszynie wirtualnej. Bez dźwięku.',
     fallback: 'Twoja przeglądarka nie odtwarza tego wideo. Pokazuje ono uruchomienie konsoli HurricaneOS, zakończone ekranem logowania.',
-    fallbackLink: 'Pobierz nagranie (WebM, 285 KB)',
+    fallbackLink: 'Pobierz nagranie (WebM, 203 KB)',
     playLabel: 'Odtwórz nagranie rozruchu HurricaneOS',
-    points: [
-      { term: 'Dwa sloty systemu.', text: 'Bootloader wybiera między Root A i Root B. Nowy system jest zapisywany do nieaktywnego slotu; jeśli się nie uruchomi, urządzenie automatycznie wraca do poprzedniego.' },
-      { term: 'Tożsamość w sprzęcie.', text: 'Przy pierwszym rozruchu urządzenie generuje klucz prywatny wewnątrz TPM 2.0. Klucz nigdy nie opuszcza układu, więc urządzenia nie da się sklonować.' },
-      { term: 'Domyślnie zablokowany.', text: 'Zapora domyślnie blokuje ruch, kontenery są odizolowane, a porty szeregowe (COM) i pozostałe interfejsy wejścia/wyjścia są wyłączone, dopóki aplikacja nie dostanie uprawnienia.' },
-    ],
   },
   sections: {
     pillars: '01 / Platforma', architecture: '02 / Na urządzeniu', update: '03 / Aktualizacje OS', pipeline: '04 / Dostarczanie',
@@ -268,11 +245,11 @@ const pl: Site = {
   },
   hardware: {
     photoAlts: ['Obudowa GSE-3 od strony złączy: M12 i FAKRA na anodowanym panelu', 'Obudowa GSE-3 ustawiona pionowo, widoczne żebra chłodzące i kolumna złączy'],
-    photoCaption: 'Droga 03 · GSE-3, konstrukcja na zamówienie do projektów specjalnych: faza MVP, a nie certyfikowany produkt katalogowy.',
+    photoCaption: 'Droga 03 · GSE-3, konstrukcja na zamówienie do projektów specjalnych.',
     photoTag: '03 · Nasz · na zamówienie',
     recHeader: 'Zalecana droga',
     recRows: [
-      { label: 'Status', value: 'Certyfikowany sprzęt dostępny od ręki, sprawdzony z systemem' },
+      { label: 'Status', value: 'Sprzęt dostępny od ręki, sprawdzony z systemem' },
       { label: 'Zakres', value: 'Bramy przemysłowe · węzły wizyjne · komputery na szynę DIN · komputery pojazdowe' },
       { label: 'Wymaga', value: 'Firmware UEFI · TPM 2.0' },
     ],
@@ -294,14 +271,14 @@ const pl: Site = {
   teaser: { pricingLink: 'Zobacz pełny cennik →', archLink: 'Zobacz pełną architekturę →', trial: 'Bezpłatny okres próbny', supported: 'Profil wspierany, od', custom: 'Profil własny, od', minimum: 'min.', terms: 'Warunki' },
   people: { linkedin: 'Profil LinkedIn:' },
   diagrams: {
-    note: 'Na podstawie instrukcji użytkownika HurricaneOS.',
+    note: 'Na podstawie instrukcji użytkownika HurricaneOS.', noteLink: 'Czytaj dokumentację (po angielsku) →',
     anatomy: {
       title: 'Co jest na urządzeniu',
       desc: 'Każdy obraz ma te same cztery partycje. TPM przechowuje tożsamość, a środowisko uruchomieniowe przyznaje aplikacji tylko to, co sama zadeklaruje.',
-      disk: 'Dysk · eMMC lub NVMe/SSD · ≥ 16 GB',
+      disk: 'Dysk · eMMC lub NVMe/SSD · ≥ 16 GB · domyślnie szyfrowany',
       growsNote: 'rozszerza się na cały dysk przy pierwszym rozruchu',
       parts: [
-        { name: 'EFI', role: 'Bootloader', meta: 'wybiera slot A lub B' },
+        { name: 'EFI', role: 'Bootloader', meta: 'bezpieczny rozruch · wybiera slot A lub B' },
         { name: 'Root A', role: 'System operacyjny', meta: 'uruchomiony' },
         { name: 'Root B', role: 'System operacyjny', meta: 'nieaktywny — kolejna aktualizacja' },
         { name: 'Data', role: 'Aplikacje, obrazy, tożsamość', meta: 'aktualizacje systemu jej nie naruszają' },
@@ -313,7 +290,7 @@ const pl: Site = {
     },
     update: {
       title: 'Aktualizacja systemu, która się cofa, zamiast unieruchomić urządzenie',
-      desc: 'Aktualizacje systemu operacyjnego dostarcza przez sieć wyłącznie Global Storm. Dane aplikacji pozostają nienaruszone.',
+      desc: 'W usłudze zarządzanej aktualizacje systemu operacyjnego dostarcza przez sieć wyłącznie Global Storm. Dane aplikacji pozostają nienaruszone.',
       steps: [
         { k: '1', name: 'Urządzenie pobiera obraz OTA', meta: 'dostarcza Global Storm' },
         { k: '2', name: 'Zapis do nieaktywnego slotu', meta: 'działający slot pozostaje nietknięty' },
@@ -334,23 +311,14 @@ const pl: Site = {
         { k: 'scan', name: 'Skan CVE', meta: 'dla każdej usługi, według wagi' },
         { k: 'deploy', name: 'Wybierasz udany build → wdrożenie', meta: 'ręcznie · 1 urządzenie lub 10 000' },
         { k: 'pull', name: 'Urządzenie pobiera obraz dla swojego procesora', meta: 'tylko przypisane urządzenia' },
-        { k: 'run', name: 'Odizolowany kontener', meta: 'not installed → installing → running' },
+        { k: 'run', name: 'Odizolowany kontener', meta: 'niezainstalowany → instalowanie → działa' },
       ],
       gate: 'decyzja ręczna', back: 'stan · logi · status → panel', mtls: 'wzajemny TLS',
     },
   },
   legal: { back: '← Powrót na stronę główną' },
   notFound: { title: 'Nie znaleziono strony', desc: 'Strona, której szukasz, nie istnieje.', home: 'Przejdź na stronę główną →' },
-  status: {
-    eyebrow: 'Status systemu',
-    title: 'Status',
-    desc: 'Strona z bieżącym statusem warstwy sterowania HurricaneOS jest w przygotowaniu. Do tego czasu o incydentach i planowanych pracach informujemy klientów bezpośrednio.',
-    stateLabel: 'Strona statusu',
-    stateValue: 'Wkrótce',
-    note: 'Jeśli masz problem operacyjny ze swoją flotą, skontaktuj się z nami. Odpowiemy bezpośrednio.',
-    back: '← Powrót na stronę główną',
-  },
-  footerLinks: { docs: 'Dokumentacja', status: 'Status' },
+  footerLinks: { docs: 'Dokumentacja' },
   trust2: {
     eyebrow: 'Dowody dla klientów',
     items: ['Mapowanie CRA i RED — dokumentacja techniczna po podpisaniu NDA', 'Wyniki skanu CVE każdego buildu — w Twoim panelu'], // "klucz — wartość": TrustRow dzieli po pauzie

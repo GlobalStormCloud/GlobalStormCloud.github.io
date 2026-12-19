@@ -30,7 +30,7 @@ export const strings: Record<Locale, Dict> = {
       { label: 'Compliance', path: '/compliance' },
       { label: 'Company', path: '/company' },
     ],
-    navCta: 'Book Demo',
+    navCta: 'Book a Demo',
     footer: {
       rights: '© Global Storm. All rights reserved.',
       privacy: 'Privacy Policy',

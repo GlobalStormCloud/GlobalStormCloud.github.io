@@ -49,10 +49,12 @@ const no = locale === 'pl' ? 'nie' : 'no';
   .cmp .ours { background: var(--ink); color: var(--paper); border-bottom-color: var(--graphite-2); }
   .cmp thead .ours { color: var(--paper); }
   .mk { display: inline-flex; gap: 10px; align-items: baseline; }
-  .mk i { flex: none; width: 9px; height: 6.5px; border-radius: 50%; transform: translateY(-1px); }
-  .mk--yes i { background: currentColor; }
-  .mk--no i { border: 1px solid currentColor; }
-  .note { max-width: 60em; }
+  .mk i { flex: none; width: 14px; height: 14px; position: relative; top: 2px; }
+  .mk i::before { content: ""; position: absolute; }
+  .mk--yes i::before { left: 1px; top: 2px; width: 11px; height: 6px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+  .mk--no i::before { left: 2px; top: 6px; width: 10px; height: 2px; background: currentColor; opacity: 0.7; }
+  .cmp td:not(.ours) .mk--yes i { color: var(--ink); }
+  .note { max-width: 76ch; }
   /* No sideways-scroll hint any more: below 900 px the rows stack as cards (global .tbl--stack). */
   @media (max-width: 900px) { .cmp { min-width: 0; } .cmp th.axis { width: auto; } .cmp td.ours { margin-top: 6px; padding: 10px 12px; border-radius: var(--r-1); } }
 </style>

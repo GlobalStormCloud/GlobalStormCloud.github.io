@@ -42,7 +42,7 @@ const groups = [
     ))}
   </ol>
   <p class="back mono"><svg viewBox="0 0 40 10" aria-hidden="true"><path d="M40 5H4M9 1 4 5l5 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>{p.back}</p>
-  <p class="mono dg__note">{d.note}</p>
+  <p class="mono dg__note">{d.note} <a href="/docs/">{d.noteLink}</a></p>
 </figure>
 
 <style>
@@ -65,6 +65,7 @@ const groups = [
   .back { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 10px 14px; border: 1px solid var(--alloy); border-radius: var(--r-2); color: var(--steel); font-size: 13px; background: var(--white); }
   .back svg { width: 40px; height: 10px; flex: none; }
   .dg__note { margin-top: 14px; color: var(--steel); font-size: 12px; }
+  .dg__note a { display: inline-block; padding-block: 6px; }
   @media (max-width: 1100px) {
     .lanes { display: none; }
     .track { grid-template-columns: minmax(0, 1fr); gap: 28px; }

@@ -148,8 +148,9 @@ dialog { border-radius: 4px; border: 1px solid var(--alloy); background: var(--p
 }
 .sl-menu-button:has(~ :popover-open) { background: var(--ink); color: var(--paper); }
 
-/* Nothing lives in the header's right group any more (no theme picker, no language picker, no social links). */
-.right-group { display: none !important; }
+/* The header's right group holds the links back to the product site (no theme picker, no language picker), so the
+   divider Starlight draws after that slot has nothing to separate. */
+.social-icons::after { display: none !important; }
 
 /* ------------------------------------------------------------------ sidebar */
 .sidebar-pane { background: var(--paper); border-inline-end: 1px solid var(--alloy); }

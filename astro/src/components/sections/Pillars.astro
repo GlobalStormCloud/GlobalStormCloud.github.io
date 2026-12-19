@@ -26,13 +26,15 @@ const first = (t: string) => { const m = t.match(/^.+?[.!?](?=\s|$)/); return m 
     {p.items.map((it, i) => (
       <li class="pillar reveal">
         <PillarIcon i={i} class="pillar__icon" />
-        <p class="mono pillar__n">{String(i + 1).padStart(2, '0')} · {it.label}</p>
+        <p class="mono pillar__n">{it.label}</p>
         <h3>{it.title}</h3>
         <p class="pillar__d">{full ? it.desc : first(it.desc)}</p>
+        {full && it.points && <ul role="list" class="pillar__pts">{it.points.map((pt) => <li>{pt}</li>)}</ul>}
+        {full && it.tail && <p class="pillar__d pillar__tail">{it.tail}</p>}
       </li>
     ))}
   </ol>
-  {full ? <p class="note muted">{p.note}</p> : <p class="more"><a class="link-arrow" href={localizePath('/platform', locale)}><ArrowText text={s.pillarsMore} /></a></p>}
+  {full ? <p class="note muted">{p.note}</p> : <p class="more"><a class="link-arrow" href={localizePath('/platform', locale)}><ArrowText text={s.pillarsMore} /></a><a class="link-arrow" href={localizePath('/platform', locale) + '#deployment'}><ArrowText text={c.deploy.teaser} /></a></p>}
   <slot />
 </section>
 <style>
@@ -49,8 +51,13 @@ const first = (t: string) => { const m = t.match(/^.+?[.!?](?=\s|$)/); return m 
   .pillar h3 { margin: 10px 0 10px; }
   .pillar__d { color: var(--steel); font-size: 16px; }
   .pillars-band--full { padding-top: 0; }
-  .note { margin-top: 32px; max-width: 48em; font-size: 15px; }
-  .more { margin-top: 32px; }
+  .note { margin-top: 32px; max-width: 42em; font-size: 15px; }
+  @media (max-width: 600px) { .note { font-size: 16px; } }
+  .more { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 40px; }
+  .pillar__pts { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; color: var(--steel); font-size: 16px; }
+  .pillar__pts li { position: relative; padding-left: 18px; }
+  .pillar__pts li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 8px; height: 1px; background: var(--amber); }
+  .pillar__tail { margin-top: 14px; }
   /* 2×2 layout: odd cards are the left column (flush, no rule), even cards the right column (rule + inset).
      Written with .pillars + :nth-child(odd/even) so it out-ranks the base `.pillar + .pillar` rule. */
   @media (max-width: 1100px) {

@@ -14,6 +14,10 @@ const ec = engCopy[locale].form;
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwYfg6kxvduAZ4vsNsrymGteEi8uPcexuvDI9Sfq_7yFCpSn7LOj5LLO0dlY1pHDk4cTQ/exec';
 const SHEET = 'demo-requests';
 const [failBefore, failAfter = ''] = ec.failure.split(SECURITY_EMAIL);
+// Required fields carry a visible mark (the inputs' own `required` tells assistive tech); the one free-text field says it is optional.
+const marks = locale === 'pl'
+  ? { required: 'Pola oznaczone gwiazdką są wymagane.', optional: 'opcjonalnie' }
+  : { required: 'Fields marked with an asterisk are required.', optional: 'optional' };
 ---
 <section class="band dark" id="contact" aria-labelledby="contact-h">
   <div class="wrap contact">
@@ -34,16 +38,17 @@ const [failBefore, failAfter = ''] = ec.failure.split(SECURITY_EMAIL);
         <label for="f-hp">Leave this field empty</label>
         <input id="f-hp" type="text" name="honeypot" tabindex="-1" autocomplete="off" />
       </div>
+      <p class="form__note form__reqnote"><span class="form__req" aria-hidden="true">*</span> {marks.required}</p>
       <div class="form__row">
-        <label for="f-name">{f.name}</label>
+        <label for="f-name">{f.name} <span class="form__req" aria-hidden="true">*</span></label>
         <input id="f-name" name="name" type="text" autocomplete="name" required />
       </div>
       <div class="form__row">
-        <label for="f-email">{f.email}</label>
+        <label for="f-email">{f.email} <span class="form__req" aria-hidden="true">*</span></label>
         <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required />
       </div>
       <div class="form__row">
-        <label for="f-company">{f.company}</label>
+        <label for="f-company">{f.company} <span class="form__req" aria-hidden="true">*</span></label>
         <input id="f-company" name="company" type="text" autocomplete="organization" required aria-describedby="f-b2b" />
       </div>
       <div class="form__row">
@@ -52,7 +57,7 @@ const [failBefore, failAfter = ''] = ec.failure.split(SECURITY_EMAIL);
         <p id="f-b2b" class="form__note">{ec.b2b}</p>
       </div>
       <div class="form__row">
-        <label for="f-message">{f.message}</label>
+        <label for="f-message">{f.message} <span class="form__opt">({marks.optional})</span></label>
         <textarea id="f-message" name="message" rows="4"></textarea>
       </div>
       <p class="form__privacy">{f.privacyNote} <a href={localizePath('/legal', locale)}>{f.privacyNoteLink}</a>.</p>
@@ -150,10 +155,12 @@ const [failBefore, failAfter = ''] = ec.failure.split(SECURITY_EMAIL);
   .form input, .form select, .form textarea { width: 100%; min-height: 48px; padding: 12px 14px; background: var(--ink); border: 1px solid rgba(244, 244, 241, 0.62); border-radius: var(--r-1); color: var(--paper); font: 400 16px var(--f-body); }
   .form textarea { min-height: 120px; resize: vertical; }
   .form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; border-color: var(--amber); }
-  .form__privacy { font-size: 14px; color: var(--mist); }
+  .form__req { color: var(--amber); font-size: 14px; letter-spacing: 0; }
+  .form__opt { font-weight: 400; letter-spacing: 0.06em; text-transform: none; }
+  .form__privacy { font-size: 14px; color: var(--mist); max-width: 64ch; }
   .form__privacy a { color: var(--paper); }
   .form .btn { justify-self: start; }
-  .form__note { font-size: 14px; color: var(--mist); }
+  .form__note { font-size: 14px; color: var(--mist); max-width: 64ch; }
   .form__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .form__status { color: var(--paper); }
   .form__status--err { padding: 12px 14px; border: 1px solid var(--amber); border-radius: var(--r-1); }
@@ -161,4 +168,5 @@ const [failBefore, failAfter = ''] = ec.failure.split(SECURITY_EMAIL);
   .form [hidden] { display: none !important; }
   .form .btn[disabled] { opacity: 0.65; cursor: progress; }
   @media (max-width: 860px) { .contact { grid-template-columns: minmax(0, 1fr); } .form { padding: 20px; } .form .btn { justify-self: stretch; } }
+  @media (max-width: 600px) { .form__privacy, .form__note { font-size: 16px; } }
 </style>

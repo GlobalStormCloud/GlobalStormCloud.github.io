@@ -7,7 +7,7 @@ import { company } from './company';
 export interface Content {
   hero: { eyebrow: string; title: string; titleAccent: string; desc: string; cta: string; secondary: string; note: string[] };
   trust: { partnerLabel: string; partnerName: string; items: string[] };
-  platform: { eyebrow: string; title: string; desc: string; note: string; items: { label: string; title: string; desc: string }[] };
+  platform: { eyebrow: string; title: string; desc: string; note: string; items: { label: string; title: string; desc: string; points?: string[]; tail?: string }[] };
   architecture: {
     title: string; desc: string;
     nodes: { label: string; sub: string; tag: string; state?: 'active' | 'staging' }[];
@@ -15,7 +15,7 @@ export interface Content {
   };
   pipeline: { eyebrow: string; title: string; desc: string; steps: { label: string; title: string; desc: string; meta: string }[] };
   console: { eyebrow: string; title: string; desc: string; path: string; badge: string; stats: { label: string; value: string }[]; columns: string[]; rows: { id: string; version: string; bank: string; state: string; label: string; seen: string }[]; foot: string };
-  deploy: { title: string; desc: string; items: { label: string; title: string; desc: string }[]; note: string };
+  deploy: { title: string; desc: string; items: { label: string; title: string; desc: string }[]; note: string; teaser: string };
   ownBuild: { title: string; desc: string; listLabel: string; items: { title: string; desc: string }[]; closing: string };
   compare: { eyebrow: string; title: string; desc: string; scrollHint: string; columns: string[]; rows: { axis: string; cells: { mark: 'yes' | 'no'; text: string }[] }[]; note: string };
   field: { eyebrow: string; title: string; narrative: string[]; spec: { label: string; value: string }[] };
@@ -57,7 +57,7 @@ const en: Content = {
     eyebrow: 'Edge Operating System · EU-hosted (within the EEA) · NIS2 / RED / CRA mapping published',
     title: 'Deploy code to edge hardware.',
     titleAccent: 'We handle the rest.',
-    desc: 'HurricaneOS is a fully managed, immutable edge platform for x86 and ARM fleets. We run the OS — patching, rollouts, CVE response — so you ship application code, not embedded-Linux hires.',
+    desc: 'HurricaneOS is a fully managed, immutable edge platform for x86 and ARM fleets. We run the OS — patching, rollouts, CVE response — so your team ships application code and you do not have to hire embedded-Linux engineers.',
     cta: 'Book a Demo',
     secondary: 'View Pricing',
     note: ['Survives power loss', 'Zero-touch OS updates', 'x86 · ARM · UEFI'],
@@ -71,26 +71,26 @@ const en: Content = {
     eyebrow: 'The Platform',
     title: 'An operating system built for unattended hardware',
     desc: 'HurricaneOS eliminates the complexity between your code and your edge fleet. Push containers, not kernel patches.',
-    note: 'Separately: for teams who need more than running their own code at the edge, we also take on data collection and processing engagements. That is a distinct offering, contracted on its own — it is not part of the OS subscription.',
+    note: 'Separately: for teams who need more than running their own code at the edge, we also take on data collection and processing engagements. That is a distinct offering, contracted on its own — it is not part of the OS subscription. For machine monitoring there is Neritic AI, our own product, which runs with HurricaneOS.',
     items: [
-      { label: 'Survival', title: 'Built so an unclean shutdown has nothing to corrupt', desc: 'The system volume is mounted read-only, so an unclean shutdown has nothing to damage. Updates write to the idle bank and switch only after a health probe passes; if it fails, the bootloader returns to the bank that was working. No operator, no site visit.' },
-      { label: 'Security', title: 'Hardware-backed identity, locked down by default', desc: 'Every device holds its own identity key in a TPM 2.0 — which we require to certify any hardware profile — and the identity is designed so it cannot be copied to another device. Secure boot and disk encryption are on by default, backed by a hardware security module. Device and cloud authenticate each other with mutual TLS, the firewall denies by default, applications run isolated in containers, and communication ports and other I/O interfaces stay closed until they are explicitly approved — a USB key the device does not expect is neither mounted nor recognised. These are table stakes for edge Linux and we treat them that way; where they matter is that they map directly onto RED Article 3.3 and the Cyber Resilience Act essential requirements, set out on the compliance page.' },
-      { label: 'Managed', title: 'We run the platform. You write the application.', desc: 'OS patching, rollout scheduling, health monitoring and failure response are ours, not a console we hand you. Your team pushes code to a repository, every build is CVE-scanned and stored in your own private registry — never public — and it reaches the fleet. Most comparable platforms maintain their OS but leave you to operate it — which means hiring someone who knows embedded Linux, or discovering you needed one.' },
+      { label: 'Survival', title: 'Built so an unclean shutdown has nothing to corrupt', desc: 'The system volume is mounted read-only, so an unclean shutdown has nothing to damage. Updates write to the idle slot and switch only after a health probe passes; if it fails, the bootloader returns to the slot that was working. No operator, no site visit.' },
+      { label: 'Security', title: 'Hardware-backed identity, locked down by default', desc: 'Every device holds its own identity key in a TPM 2.0 — which we require to certify any hardware profile — and the identity is designed so it cannot be copied to another device.', points: ['Secure boot and disk encryption are on by default, backed by the TPM 2.0.', 'Device and cloud authenticate each other with mutual TLS.', 'The firewall denies by default, and applications run isolated in containers.', 'Communication ports and other I/O interfaces stay closed until they are explicitly approved. A USB key the device does not expect is neither mounted nor recognised.'], tail: 'Hardware identity, mutual TLS and a deny-by-default firewall are table stakes for edge Linux, and we treat them that way. Where all of this matters is that it maps directly onto RED Article 3.3 and the Cyber Resilience Act essential requirements, set out on the compliance page.' },
+      { label: 'Managed', title: 'We run the platform. You write the application.', desc: 'OS patching, updates, health monitoring and failure response are ours, not work we hand to your team. Your team pushes code to a repository; every build is CVE-scanned and stored in your own private registry — never public — and you choose which build goes to the fleet. Most comparable platforms maintain their OS but leave you to operate it — which means hiring someone who knows embedded Linux, or discovering you needed one.' },
       { label: 'Sovereignty', title: 'An EU vendor, for buyers who have to care', desc: 'The OS, the control plane and the engineering are ours — built and operated from Poland, hosted within the EEA. For defence, critical infrastructure and NIS2-scoped operators, the jurisdiction of the vendor maintaining your boot chain is a procurement question — and every comparable platform we evaluated answers it from outside the EU. EU rules have teeth now: cybersecurity has been mandatory for new wireless connected products since August 2025, and Cyber Resilience Act reporting since September 2026.' },
     ],
   },
   architecture: {
     title: "What's actually on the device",
-    desc: 'Four partitions, one of them writable. The system volume is mounted read-only, so a power cut during a write is not a failure mode — there is nothing to corrupt.',
+    desc: 'Four partitions, one of them writable. The system volume is mounted read-only, so a power cut has nothing in the operating system to corrupt.',
     nodes: [
       { label: 'Cloud control plane', sub: 'fleet state · builds · deployments', tag: 'mTLS' },
-      { label: 'OS bank A — read-only system volume', sub: 'currently booted', tag: 'active', state: 'active' },
-      { label: 'OS bank B — receives the next image', sub: 'verified before switch', tag: 'staging', state: 'staging' },
+      { label: 'OS slot A — read-only system volume', sub: 'currently booted', tag: 'active', state: 'active' },
+      { label: 'OS slot B — receives the next image', sub: 'verified before switch', tag: 'standby', state: 'staging' },
       { label: 'Data partition', sub: 'the only writable volume', tag: 'rw' },
       { label: 'Hardware root of trust', sub: 'hardware-backed device identity', tag: 'TPM 2.0' },
     ],
     notes: [
-      { term: 'Why two banks.', text: 'An update never touches the running system. It is written to the idle bank, verified, then booted. If the health probe fails, the bootloader falls back to the bank that was working.' },
+      { term: 'Why two slots.', text: 'An update never touches the running system. It is written to the idle slot, verified, then booted. If the health probe fails, the bootloader falls back to the slot that was working.' },
       { term: 'Why read-only.', text: 'Field failures in unattended hardware are dominated by filesystem corruption after unclean shutdowns. Removing write access to the system volume removes the class of failure.' },
       { term: 'Why keys in hardware.', text: 'The device generates its identity key inside the TPM 2.0 chip and the key never leaves it, so the identity is designed not to be copied to another device.' },
     ],
@@ -110,22 +110,22 @@ const en: Content = {
   console: {
     eyebrow: 'Control Plane',
     title: 'Every device, every version, one view',
-    desc: 'Fleet state is authoritative in the cloud and reconciled by the device. See every device\'s health, OS version and running containers, deploy a chosen build to one device or the whole fleet in a single action, and redeploy a known-good build to roll back — without sending anyone to site.',
+    desc: 'Fleet state is authoritative in the control plane and reconciled by the device. See every device\'s health, OS version and running containers, deploy a chosen build to one device or the whole fleet in a single action, and redeploy a known-good build to roll back — without sending anyone to site.',
     path: 'fleet / profiles / partner-industrial-pc',
     badge: '1284 devices',
     stats: [
       { label: 'On target version', value: '1276' },
-      { label: 'Staging', value: '6' },
+      { label: 'Updating', value: '6' },
       { label: 'Rolled back', value: '2' },
       { label: 'Unreachable', value: '0' },
     ],
-    columns: ['Device', 'OS version', 'Boot bank', 'State', 'Last seen'],
+    columns: ['Device', 'OS version', 'Boot slot', 'State', 'Last seen'],
     rows: [
       { id: 'gs-3f9a21c4', version: '2.4.1', bank: 'A', state: 'ok', label: 'healthy', seen: '12s ago' },
       { id: 'gs-8b7e04d1', version: '2.4.1', bank: 'A', state: 'ok', label: 'healthy', seen: '34s ago' },
-      { id: 'gs-1c55ba90', version: '2.4.2', bank: 'B', state: 'warn', label: 'staging', seen: '8s ago' },
+      { id: 'gs-1c55ba90', version: '2.4.1', bank: 'B', state: 'warn', label: 'updating', seen: '8s ago' },
       { id: 'gs-d024e7f6', version: '2.4.1', bank: 'A', state: 'ok', label: 'healthy', seen: '2m ago' },
-      { id: 'gs-47ab9e02', version: '2.3.8', bank: 'A', state: 'info', label: 'reverted', seen: '1m ago' },
+      { id: 'gs-47ab9e02', version: '2.3.8', bank: 'A', state: 'info', label: 'rolled back', seen: '1m ago' },
     ],
     foot: 'Illustration of a fleet view, not a product screenshot. Device identifiers and figures are illustrative.',
   },
@@ -139,13 +139,14 @@ const en: Content = {
       { label: 'No disk', title: 'Secure swap', desc: 'For diskless devices: a minimal system boots securely, fetches the full image over an encrypted link and runs it from memory. Nothing is stored on the device, and after an unexpected restart the control plane can refuse the image and raise an alarm. It needs a reachable network at every start.' },
     ],
     note: 'Each of these is agreed and set up per project.',
+    teaser: 'Closed network, or keys that have to be yours? See the deployment options →',
   },
   ownBuild: {
     title: 'The whole edge platform, not just an operating system',
     desc: 'Building a Linux image is the easy part. Keeping a fleet built, patched and updated for years is the work. We run that for you.',
     listLabel: 'If you build it yourself, you also have to own',
     items: [
-      { title: 'Updates that cannot brick a device', desc: 'Each update is written to the idle bank and booted only after a health probe passes. If it fails, the device returns to the bank that was working.' },
+      { title: 'Updates that cannot brick a device', desc: 'Each update is written to the idle slot and booted only after a health probe passes. If it fails, the device returns to the slot that was working.' },
       { title: 'Kernel and drivers for each board', desc: 'We build and certify the image for your board, x86-64 or supported ARM, and maintain it from there.' },
       { title: 'A build, scan and release pipeline', desc: 'Your team pushes to Git. Every build is made for Intel and ARM and scanned for known vulnerabilities.' },
       { title: 'Hosting for every image and build', desc: 'Every build is stored in your own private registry, never public. You pick the one to ship.' },
@@ -161,12 +162,12 @@ const en: Content = {
     columns: ['HurricaneOS', 'Snap-based OS', 'Container-fleet platform', 'Module-vendor OS'],
     rows: [
       { axis: 'Immutable system volume', cells: [{ mark: 'yes', text: 'Read-only by design' }, { mark: 'yes', text: 'Snap-based' }, { mark: 'yes', text: 'Read-only' }, { mark: 'yes', text: 'OSTree-based' }] },
-      { axis: 'Automatic rollback on a failed update', cells: [{ mark: 'yes', text: 'Bootloader-level, no operator' }, { mark: 'no', text: 'Per-snap revert, not whole-image' }, { mark: 'yes', text: 'Host OS updates' }, { mark: 'yes', text: 'OSTree rollback' }] },
+      { axis: 'Automatic rollback on a failed update', cells: [{ mark: 'yes', text: 'Bootloader-level, no operator' }, { mark: 'yes', text: 'Kernel and base revert after a failed boot' }, { mark: 'yes', text: 'Host OS updates' }, { mark: 'yes', text: 'OSTree rollback' }] },
       { axis: 'Runs on hardware you already ship', cells: [{ mark: 'yes', text: 'x86-64 or supported ARM boards with TPM 2.0 — image built and certified per board' }, { mark: 'yes', text: 'Certified boards; enablement fee otherwise' }, { mark: 'yes', text: 'Supported device-type list' }, { mark: 'no', text: "Built around the vendor's own modules" }] },
       { axis: 'Who operates the fleet day to day', cells: [{ mark: 'yes', text: 'We do — patching, rollouts, monitoring, response' }, { mark: 'no', text: 'You do, in your own store and tooling' }, { mark: 'no', text: 'You do, in their dashboard' }, { mark: 'no', text: 'You do, in their cloud' }] },
       { axis: 'Vendor jurisdiction', cells: [{ mark: 'yes', text: 'Poland — EU' }, { mark: 'no', text: 'Non-EU' }, { mark: 'no', text: 'Non-EU' }, { mark: 'no', text: 'Non-EU' }] },
     ],
-    note: "Compiled from each platform's published documentation as of October 2026. All are capable; every one does immutability properly — that is table stakes, not a differentiator; some can be cheaper per device at volume. The distinctions that survive scrutiny are hardware independence and where the vendor sits.",
+    note: "Compiled from each platform's published documentation, October to December 2026. All are capable; every one does immutability properly — that is table stakes, not a differentiator; some can be cheaper per device at volume. The distinctions that survive scrutiny are who operates the fleet day to day and where the vendor sits.",
   },
   field: {
     eyebrow: 'Field Report',
@@ -181,7 +182,7 @@ const en: Content = {
       { label: 'Engine', value: 'Volvo Penta D6-300' },
       { label: 'Data sources', value: 'Engine CAN bus · dedicated CAN vibration sensor · NMEA 0183 navigation' },
       { label: 'Analysis', value: 'Neritic AI monitors the vessel using CAN data, vibration and NMEA' },
-      { label: 'Hardware', value: 'Industrial box PC from our hardware partner — not our own build' },
+      { label: 'Hardware', value: 'Partner industrial box PC — not our own build' },
       { label: 'Conditions', value: 'Vibration, heat, salt air, unscheduled power loss, intermittent connectivity' },
       { label: 'In service', value: 'Since June 2026' },
     ],
@@ -198,11 +199,11 @@ const en: Content = {
       note: 'Initial bring-up is a deliberate, human-gated project — updates after that are zero-touch.',
     },
     title: 'Three ways to get the hardware under it',
-    desc: 'Start on certified, off-the-shelf hardware from our hardware partner — the recommended route and already validated against the OS. Or bring your own x86 or ARM platform that meets the requirements. For a few genuinely punishing projects, we build bespoke hardware ourselves.',
+    desc: 'Start on off-the-shelf industrial hardware from our hardware partner — the recommended route and already validated against the OS. Or bring your own x86 or ARM platform that meets the requirements. For a few genuinely punishing projects, we build bespoke hardware ourselves.',
     routes: [
-      { label: 'Hardware partner', title: 'Start on HurricaneOS-ready hardware from our hardware partner', desc: "The recommended way to start. Industrial gateways, vision nodes, DIN-rail compute and vehicle units from our hardware partner's catalogue — certified off-the-shelf hardware, already validated against the OS. It covers most commercial requirements.", examples: 'Industrial PCs and edge gateways from our hardware partner' },
+      { label: 'Hardware partner', title: 'Start on HurricaneOS-ready partner hardware', desc: "The recommended way to start. Industrial gateways, vision nodes, DIN-rail compute and vehicle units from our hardware partner's catalogue — off-the-shelf industrial hardware, already validated against the OS. It covers most commercial requirements.", examples: 'Industrial PCs and edge gateways' },
       { label: 'Your own', title: 'Bring the hardware you already ship', desc: '64-bit Intel or AMD with UEFI, or a supported ARM board (for example NVIDIA Jetson), in each case with a TPM 2.0 that meets the requirements. The TPM is a requirement, not a preference. We certify it and maintain it from there. The image is built for your board, so you are not tied to someone else’s upgrade cycle.', examples: 'Intel · AMD · ARM (e.g. NVIDIA Jetson) · TPM 2.0 required' },
-      { label: 'In-house', title: 'Bespoke builds for special, demanding projects', desc: 'For a few genuinely punishing projects — salt spray, sustained vibration, shock and thermal extremes — we design and build the hardware ourselves, because nothing off the shelf survives it. These are MVP-stage, special-project builds, specified per project, not a certified catalogue product. Physical tamper-response options can be specified per project on these builds — scoped to your security requirements, not a catalogue option.', examples: 'Sealed aluminium enclosure · designed for shock and vibration · tamper-evident · special projects only' },
+      { label: 'In-house', title: 'Bespoke builds for special, demanding projects', desc: 'For a few genuinely punishing projects — salt spray, sustained vibration, shock and thermal extremes — we build the hardware to order, because nothing off the shelf survives it. These are MVP-stage builds, specified per project, not a catalogue product. Physical tamper-response options are scoped per project, to your security requirements.', examples: 'Sealed aluminium enclosure · designed for shock and vibration · tamper response on request · special projects only' },
     ],
   },
   pricing: {
@@ -225,7 +226,7 @@ const en: Content = {
       { label: 'Return undertaking', value: '€950 return undertaking — signed; nothing is charged if the unit comes back undamaged, and never more than €950' },
     ],
     tiersTitle: 'Per active device, per month, per hardware profile',
-    tiersNote: "Graduated tiers — each band's rate applies only to the devices inside it. Choose your telemetry (ours or your own) and your profile (supported or custom).",
+    tiersNote: "Graduated tiers — each band's rate applies only to the devices inside it. Choose your telemetry (ours or your own) and your profile (supported or custom). With our telemetry we collect and process device health data for you; with your own, you run your own data pipeline.",
     colTier: 'Tier', colDevices: 'Active devices', colOwn: 'Your own telemetry', colOurs: 'Our telemetry',
     profiles: [
       { name: 'Supported profile', note: 'Hardware we already certify — boards from our hardware partner, or your own board once we certify it. Shared maintenance makes it the lower-cost route to a managed fleet.', rows: [
@@ -259,6 +260,7 @@ const en: Content = {
       { label: 'Extended-hours cover', price: 'from €11,000/yr' },
       { label: '24/7 on-call', price: 'Quoted' },
       { label: 'Customer data hosting', price: 'Off by default · quoted when enabled' },
+      { label: 'Deployment options', price: 'On-premises · your own root of trust · offline updates · secure swap — quoted per project' },
     ],
     examplesTitle: 'Worked examples',
     examplesNote: 'Monthly totals per hardware profile, graduated across the bands, shown for both telemetry options. The minimum is a floor: below it you pay the minimum; above it you pay for your active devices at the rates above.',
@@ -287,6 +289,8 @@ const en: Content = {
       { q: 'When can my production devices start?', a: 'You start with a trial or, for your own board, a bring-up project. The date from which your production devices are covered is agreed with you and written into your contract.' },
       { q: 'Can I run HurricaneOS on hardware I already ship?', a: "Usually yes. A 64-bit Intel or AMD platform with UEFI, or a supported ARM board, in each case with a TPM 2.0, can be certified as a supported profile. Where your board isn't already supported, a custom-profile bring-up certifies and maintains it as its own profile. The TPM is a hard requirement." },
       { q: 'Where do I get the golden image?', a: "Global Storm builds and supplies it. The image is specific to your hardware type — CPU architecture and boot storage (for example Intel with NVMe/SSD, or eMMC) — so it is not a public download. Request it through the contact form or by email. Before first boot, your devices must be pre-registered with us: a device that is not registered will boot but will not be allowed to provision. The step-by-step flashing procedure comes with the user manual supplied with your device program." },
+      { q: 'Can I run HurricaneOS without your cloud?', a: 'Yes, as a per-project option. The control plane and the private registry can run on infrastructure you provide, and devices with no link at all can be updated from an encrypted USB key. Most fleets start on the managed cloud; tell us what your network allows and we scope it with you.' },
+      { q: 'Can I use my own root of trust?', a: 'Yes, as a per-project option. The OS and your applications are signed with your own certificate authority. The OS boots only on hardware that carries your certificate, and your applications run only on your OS.' },
     ],
   },
   team: {
@@ -300,8 +304,8 @@ const en: Content = {
       { label: 'Discipline', value: 'Embedded systems · OS security · cloud-native delivery' },
     ],
     people: [
-      { name: 'Wojtek', role: 'Co-Founder & Systems Architect', bio: 'Leads platform architecture and edge deployment strategy across industrial environments.', linkedin: 'https://www.linkedin.com/in/wojciech-zydecki' },
-      { name: 'Mohsen', role: 'Co-Founder & Hardware Lead', bio: 'Designs rugged embedded platforms for demanding edge applications.', linkedin: 'https://www.linkedin.com/in/mohsen-shaali-91031268' },
+      { name: 'Wojciech Żydecki', role: 'Co-Founder & Systems Architect', bio: 'Leads platform architecture and edge deployment strategy across industrial environments.', linkedin: 'https://www.linkedin.com/in/wojciech-zydecki' },
+      { name: 'Mohsen Shaali', role: 'Co-Founder & Hardware Lead', bio: 'Designs rugged embedded platforms for demanding edge applications.', linkedin: 'https://www.linkedin.com/in/mohsen-shaali-91031268' },
     ],
   },
   contact: {
@@ -332,14 +336,14 @@ const en: Content = {
     place: company.en.place,
     krsLabel: 'KRS',
     detailsLabel: 'Company details',
-    desc: 'Immutable, managed edge operating system — on HurricaneOS-ready hardware from our hardware partner, your own, or bespoke builds for the harshest environments.',
+    desc: 'Immutable, managed edge operating system — on HurricaneOS-ready partner hardware, your own, or bespoke builds for the harshest environments.',
     colPlatform: 'Platform', colCompany: 'Company', colConnect: 'Connect', privacy: 'Privacy', euHosted: 'Platform EU-hosted (within the EEA)',
   },
   compliance: { eyebrow: 'Compliance', title: 'HurricaneOS and EU regulation', desc: 'Three EU regimes touch connected devices, and which one binds you depends on what you do. A good-faith technical mapping, not legal advice.', cta: 'Talk to us' },
   teasers: {
     architecture: { title: "What's actually on the device", link: 'See the full architecture →' },
     field: { eyebrow: 'Field Report', title: 'Running in a ship\'s engine room, at sea', caption: 'In service at sea since June 2026 on the STS Kapitan Głowacki.', link: 'Read the field report →' },
-    pricing: { eyebrow: 'Pricing', title: 'Free 1-month trial.', desc: 'Start free on a board we already certify for a month, or take a 3-month paid trial on a leased unit from our hardware partner. A supported fleet of 10 devices is €300/mo; 250 devices, €375/mo (your own telemetry).', link: 'See full pricing →' },
+    pricing: { eyebrow: 'Pricing', title: 'Free 1-month trial.', desc: 'Start free on a board we already certify for a month, or take a 3-month paid trial on a leased partner unit. A supported fleet of 10 devices is €300/mo; 250 devices, €375/mo (your own telemetry).', link: 'See full pricing →' },
     closing: { eyebrow: 'Get Started', title: 'See HurricaneOS in action', desc: 'Book a 30-minute demo, or ask about a trial on a board we certify or a leased unit. No commitment to talk.' },
   },
 };
@@ -363,21 +367,21 @@ const pl: Content = {
     eyebrow: 'Platforma',
     title: 'System operacyjny dla sprzętu, który pracuje bez nadzoru',
     desc: 'HurricaneOS zdejmuje z Ciebie wszystko, co leży między Twoim kodem a flotą urządzeń brzegowych. Wdrażasz kontenery, a nie łatki jądra.',
-    note: 'Osobno: zespołom, które potrzebują czegoś więcej niż uruchamiania własnego kodu na urządzeniach brzegowych, oferujemy też projekty zbierania i przetwarzania danych. To odrębna usługa z osobną umową, która nie jest częścią subskrypcji systemu.',
+    note: 'Osobno: zespołom, które potrzebują czegoś więcej niż uruchamiania własnego kodu na urządzeniach brzegowych, oferujemy też projekty zbierania i przetwarzania danych. To odrębna usługa z osobną umową, która nie jest częścią subskrypcji systemu. Do monitorowania maszyn służy Neritic AI, nasz własny produkt, który działa razem z HurricaneOS.',
     items: [
       { label: 'Odporność', title: 'Nagłe wyłączenie nie ma czego uszkodzić', desc: 'Wolumin systemowy jest montowany tylko do odczytu, więc nagła utrata zasilania niczego w nim nie zepsuje. Aktualizacja trafia do nieaktywnego slotu, a system przełącza się na nią dopiero po pomyślnym teście działania. Jeśli test się nie powiedzie, bootloader wraca do slotu, który działał. Bez operatora i bez wyjazdu w teren.' },
-      { label: 'Bezpieczeństwo', title: 'Tożsamość zakotwiczona w sprzęcie, dostęp domyślnie zablokowany', desc: 'Każde urządzenie przechowuje własny klucz tożsamości w układzie TPM 2.0, którego wymagamy przy certyfikacji każdego profilu sprzętowego, a tożsamość jest zaprojektowana tak, by nie dało się jej skopiować na inne urządzenie. Bezpieczny rozruch i szyfrowanie dysku są domyślnie włączone i opierają się na sprzętowym module bezpieczeństwa. Urządzenie i chmura uwierzytelniają się wzajemnie (mTLS), zapora domyślnie blokuje ruch, aplikacje działają w odizolowanych kontenerach, a porty komunikacyjne i pozostałe interfejsy wejścia/wyjścia są zamknięte, dopóki ktoś ich wyraźnie nie zatwierdzi: nośnik USB, którego urządzenie nie oczekuje, nie zostanie ani zamontowany, ani rozpoznany. W Linuksie dla urządzeń brzegowych to standard i tak to traktujemy. Liczy się to, że te zabezpieczenia odpowiadają wprost art. 3 ust. 3 dyrektywy RED i zasadniczym wymaganiom Cyber Resilience Act, które opisujemy na stronie o zgodności.' },
-      { label: 'Zarządzanie', title: 'Platformą zajmujemy się my. Ty piszesz aplikację.', desc: 'Łatanie systemu, planowanie wdrożeń, monitorowanie stanu i reagowanie na awarie to nasza praca, a nie konsola, którą Ci wręczamy. Twój zespół wysyła kod do repozytorium, każdy build jest skanowany pod kątem CVE i trafia do Twojego prywatnego rejestru (nigdy do publicznego), a stamtąd na flotę. Większość porównywalnych platform utrzymuje swój system, ale obsługę floty zostawia Tobie. W praktyce oznacza to zatrudnienie kogoś, kto zna Linuksa w systemach wbudowanych, albo przekonanie się po czasie, że ktoś taki był potrzebny.' },
+      { label: 'Bezpieczeństwo', title: 'Tożsamość zakotwiczona w sprzęcie, dostęp domyślnie zablokowany', desc: 'Każde urządzenie przechowuje własny klucz tożsamości w układzie TPM 2.0, którego wymagamy przy certyfikacji każdego profilu sprzętowego, a tożsamość jest zaprojektowana tak, by nie dało się jej skopiować na inne urządzenie.', points: ['Bezpieczny rozruch i szyfrowanie dysku są domyślnie włączone i opierają się na układzie TPM 2.0.', 'Urządzenie i chmura uwierzytelniają się wzajemnie (mTLS).', 'Zapora domyślnie blokuje ruch, a aplikacje działają w odizolowanych kontenerach.', 'Porty komunikacyjne i pozostałe interfejsy wejścia/wyjścia są zamknięte, dopóki ktoś ich wyraźnie nie zatwierdzi. Nośnik USB, którego urządzenie nie oczekuje, nie zostanie ani zamontowany, ani rozpoznany.'], tail: 'Tożsamość sprzętowa, wzajemny TLS i zapora domyślnie blokująca ruch to w Linuksie dla urządzeń brzegowych standard i tak to traktujemy. Liczy się to, że wszystkie te zabezpieczenia odpowiadają wprost art. 3 ust. 3 dyrektywy RED i zasadniczym wymaganiom Cyber Resilience Act, które opisujemy na stronie o zgodności.' },
+      { label: 'Zarządzanie', title: 'Platformą zajmujemy się my. Ty piszesz aplikację.', desc: 'Łatanie systemu, aktualizacje, monitorowanie stanu i reagowanie na awarie to nasza praca, a nie zadanie dla Twojego zespołu. Twój zespół wysyła kod do repozytorium, każdy build jest skanowany pod kątem CVE i trafia do Twojego prywatnego rejestru (nigdy do publicznego), a Ty wybierasz, który build trafi na flotę. Większość porównywalnych platform utrzymuje swój system, ale obsługę floty zostawia Tobie. W praktyce oznacza to zatrudnienie kogoś, kto zna Linuksa w systemach wbudowanych, albo przekonanie się po czasie, że ktoś taki był potrzebny.' },
       { label: 'Suwerenność', title: 'Dostawca z UE, gdy pochodzenie ma znaczenie', desc: 'System, warstwa sterowania i inżynieria są nasze: tworzymy je i utrzymujemy w Polsce, a hostujemy w ramach EOG. W obronności, infrastrukturze krytycznej i u podmiotów objętych NIS2 jurysdykcja dostawcy, który utrzymuje Twój łańcuch rozruchu, jest pytaniem przetargowym. Każda porównywalna platforma, którą analizowaliśmy, odpowiada na nie spoza UE. Przepisy UE już obowiązują: od sierpnia 2025 cyberbezpieczeństwo jest obowiązkowe dla nowych bezprzewodowych produktów podłączonych do sieci, a od września 2026 obowiązuje raportowanie wynikające z Cyber Resilience Act.' },
     ],
   },
   architecture: {
     title: 'Co naprawdę znajduje się na urządzeniu',
-    desc: 'Cztery partycje, z których tylko jedna jest zapisywalna. Wolumin systemowy jest montowany tylko do odczytu, więc zanik zasilania w trakcie zapisu nie jest scenariuszem awarii: nie ma czego uszkodzić.',
+    desc: 'Cztery partycje, z których tylko jedna jest zapisywalna. Wolumin systemowy jest montowany tylko do odczytu, więc zanik zasilania nie ma w systemie operacyjnym czego uszkodzić.',
     nodes: [
       { label: 'Warstwa sterowania w chmurze', sub: 'stan floty · buildy · wdrożenia', tag: 'mTLS' },
       { label: 'Slot systemu A — wolumin tylko do odczytu', sub: 'aktualnie uruchomiony', tag: 'aktywny', state: 'active' },
-      { label: 'Slot systemu B — przyjmuje kolejny obraz', sub: 'weryfikowany przed przełączeniem', tag: 'przygotowanie', state: 'staging' },
+      { label: 'Slot systemu B — przyjmuje kolejny obraz', sub: 'weryfikowany przed przełączeniem', tag: 'nieaktywny', state: 'staging' },
       { label: 'Partycja danych', sub: 'jedyny zapisywalny wolumin', tag: 'rw' },
       { label: 'Sprzętowy korzeń zaufania', sub: 'tożsamość urządzenia oparta na sprzęcie', tag: 'TPM 2.0' },
     ],
@@ -402,12 +406,12 @@ const pl: Content = {
   console: {
     eyebrow: 'Warstwa sterowania',
     title: 'Każde urządzenie, każda wersja, jeden widok',
-    desc: 'Docelowy stan floty jest zapisany w chmurze, a każde urządzenie samo do niego dąży. Widzisz stan, wersję systemu i działające kontenery każdego urządzenia. Wybrany build wdrażasz jednym poleceniem na jedno urządzenie albo na całą flotę, a żeby wycofać zmiany, ponownie wdrażasz sprawdzony build. Nikt nie musi jechać na miejsce.',
+    desc: 'Docelowy stan floty jest zapisany w warstwie sterowania, a każde urządzenie samo do niego dąży. Widzisz stan, wersję systemu i działające kontenery każdego urządzenia. Wybrany build wdrażasz jednym poleceniem na jedno urządzenie albo na całą flotę, a żeby wycofać zmiany, ponownie wdrażasz sprawdzony build. Nikt nie musi jechać na miejsce.',
     path: 'flota / profile / partner-industrial-pc',
     badge: '1284 urządzenia',
     stats: [
       { label: 'Na wersji docelowej', value: '1276' },
-      { label: 'W przygotowaniu', value: '6' },
+      { label: 'W trakcie aktualizacji', value: '6' },
       { label: 'Wycofane', value: '2' },
       { label: 'Bez łączności', value: '0' },
     ],
@@ -415,7 +419,7 @@ const pl: Content = {
     rows: [
       { id: 'gs-3f9a21c4', version: '2.4.1', bank: 'A', state: 'ok', label: 'sprawne', seen: '12 s temu' },
       { id: 'gs-8b7e04d1', version: '2.4.1', bank: 'A', state: 'ok', label: 'sprawne', seen: '34 s temu' },
-      { id: 'gs-1c55ba90', version: '2.4.2', bank: 'B', state: 'warn', label: 'w przygotowaniu', seen: '8 s temu' },
+      { id: 'gs-1c55ba90', version: '2.4.1', bank: 'B', state: 'warn', label: 'aktualizacja', seen: '8 s temu' },
       { id: 'gs-d024e7f6', version: '2.4.1', bank: 'A', state: 'ok', label: 'sprawne', seen: '2 min temu' },
       { id: 'gs-47ab9e02', version: '2.3.8', bank: 'A', state: 'info', label: 'wycofane', seen: '1 min temu' },
     ],
@@ -431,6 +435,7 @@ const pl: Content = {
       { label: 'Bez dysku', title: 'Secure swap', desc: 'Dla urządzeń bez dysku: minimalny system uruchamia się bezpiecznie, pobiera pełny obraz szyfrowanym łączem i uruchamia go z pamięci. Na urządzeniu nic nie zostaje zapisane, a po nieoczekiwanym restarcie warstwa sterowania może odmówić wydania obrazu i podnieść alarm. Przy każdym starcie potrzebna jest osiągalna sieć.' },
     ],
     note: 'Każdy z tych wariantów uzgadniamy i wdrażamy osobno dla projektu.',
+    teaser: 'Zamknięta sieć albo klucze, które muszą należeć do Ciebie? Zobacz warianty wdrożenia →',
   },
   ownBuild: {
     title: 'Cała platforma brzegowa, a nie tylko system operacyjny',
@@ -453,12 +458,12 @@ const pl: Content = {
     columns: ['HurricaneOS', 'System oparty na snapach', 'Platforma kontenerowa dla flot', 'System dostawcy modułów'],
     rows: [
       { axis: 'Niezmienny wolumin systemowy', cells: [{ mark: 'yes', text: 'Z założenia tylko do odczytu' }, { mark: 'yes', text: 'Oparty na snapach' }, { mark: 'yes', text: 'Tylko do odczytu' }, { mark: 'yes', text: 'Oparty na OSTree' }] },
-      { axis: 'Automatyczny powrót po nieudanej aktualizacji', cells: [{ mark: 'yes', text: 'Na poziomie bootloadera, bez operatora' }, { mark: 'no', text: 'Wycofanie snapa, nie całego obrazu' }, { mark: 'yes', text: 'Aktualizacje systemu hosta' }, { mark: 'yes', text: 'Wycofanie w OSTree' }] },
+      { axis: 'Automatyczny powrót po nieudanej aktualizacji', cells: [{ mark: 'yes', text: 'Na poziomie bootloadera, bez operatora' }, { mark: 'yes', text: 'Jądro i system bazowy wracają po nieudanym rozruchu' }, { mark: 'yes', text: 'Aktualizacje systemu hosta' }, { mark: 'yes', text: 'Wycofanie w OSTree' }] },
       { axis: 'Działa na Twoim obecnym sprzęcie', cells: [{ mark: 'yes', text: 'x86-64 lub wspierane płyty ARM z TPM 2.0. Obraz budujemy i certyfikujemy dla każdej płyty' }, { mark: 'yes', text: 'Płyty certyfikowane; pozostałe za opłatą' }, { mark: 'yes', text: 'Lista wspieranych typów urządzeń' }, { mark: 'no', text: 'Zbudowany wokół własnych modułów dostawcy' }] },
       { axis: 'Kto na co dzień zajmuje się flotą', cells: [{ mark: 'yes', text: 'My: łatanie, wdrożenia, monitoring, reagowanie' }, { mark: 'no', text: 'Ty, z własnym sklepem i narzędziami' }, { mark: 'no', text: 'Ty, w ich panelu' }, { mark: 'no', text: 'Ty, w ich chmurze' }] },
       { axis: 'Jurysdykcja dostawcy', cells: [{ mark: 'yes', text: 'Polska — UE' }, { mark: 'no', text: 'Poza UE' }, { mark: 'no', text: 'Poza UE' }, { mark: 'no', text: 'Poza UE' }] },
     ],
-    note: 'Opracowano na podstawie publicznej dokumentacji każdej z platform, stan na październik 2026. Wszystkie są dojrzałe i każda poprawnie realizuje niezmienność: to standard, a nie wyróżnik. Niektóre mogą być tańsze w przeliczeniu na urządzenie przy dużej skali. Różnice, które wytrzymują weryfikację, to niezależność od sprzętu i siedziba dostawcy.',
+    note: 'Opracowano na podstawie publicznej dokumentacji każdej z platform, stan z okresu od października do grudnia 2026. Wszystkie są dojrzałe i każda poprawnie realizuje niezmienność: to standard, a nie wyróżnik. Niektóre mogą być tańsze w przeliczeniu na urządzenie przy dużej skali. Różnice, które wytrzymują weryfikację, to: kto na co dzień zajmuje się flotą i gdzie ma siedzibę dostawca.',
   },
   field: {
     eyebrow: 'Raport z terenu',
@@ -473,7 +478,7 @@ const pl: Content = {
       { label: 'Silnik', value: 'Volvo Penta D6-300' },
       { label: 'Źródła danych', value: 'Magistrala CAN silnika · osobny czujnik wibracji CAN · nawigacja NMEA 0183' },
       { label: 'Analiza', value: 'Neritic AI monitoruje statek na podstawie danych CAN, wibracji i NMEA' },
-      { label: 'Sprzęt', value: 'Komputer przemysłowy od naszego partnera sprzętowego, a nie nasza konstrukcja' },
+      { label: 'Sprzęt', value: 'Komputer przemysłowy partnera, a nie nasza konstrukcja' },
       { label: 'Warunki', value: 'Wibracje, wysoka temperatura, zasolone powietrze, nieplanowane zaniki zasilania, przerywana łączność' },
       { label: 'W eksploatacji', value: 'Od czerwca 2026' },
     ],
@@ -489,11 +494,11 @@ const pl: Content = {
       note: 'Pierwsze uruchomienie to zaplanowany projekt z udziałem inżynierów. Późniejsze aktualizacje są już bezobsługowe.',
     },
     title: 'Trzy drogi do sprzętu',
-    desc: 'Zacznij od certyfikowanego, gotowego sprzętu naszego partnera sprzętowego. To zalecana droga, bo ten sprzęt jest już sprawdzony z systemem. Możesz też wykorzystać własną platformę x86 lub ARM, która spełnia wymagania. Do kilku wyjątkowo wymagających projektów sami budujemy sprzęt na zamówienie.',
+    desc: 'Zacznij od gotowego sprzętu przemysłowego naszego partnera sprzętowego. To zalecana droga, bo ten sprzęt jest już sprawdzony z systemem. Możesz też wykorzystać własną platformę x86 lub ARM, która spełnia wymagania. Do kilku wyjątkowo wymagających projektów sami budujemy sprzęt na zamówienie.',
     routes: [
-      { label: 'Partner sprzętowy', title: 'Zacznij od sprzętu gotowego na HurricaneOS od naszego partnera sprzętowego', desc: 'Zalecany sposób na start. Bramy przemysłowe, węzły wizyjne, komputery na szynę DIN i komputery pojazdowe z katalogu naszego partnera sprzętowego: certyfikowany sprzęt dostępny od ręki, już sprawdzony z systemem. Pokrywa większość komercyjnych wymagań.', examples: 'Komputery przemysłowe i bramy brzegowe od naszego partnera sprzętowego' },
+      { label: 'Partner sprzętowy', title: 'Zacznij od sprzętu partnera gotowego na HurricaneOS', desc: 'Zalecany sposób na start. Bramy przemysłowe, węzły wizyjne, komputery na szynę DIN i komputery pojazdowe z katalogu naszego partnera sprzętowego: sprzęt przemysłowy dostępny od ręki, już sprawdzony z systemem. Pokrywa większość komercyjnych wymagań.', examples: 'Komputery przemysłowe i bramy brzegowe' },
       { label: 'Twój', title: 'Wykorzystaj swój obecny sprzęt', desc: '64-bitowa platforma Intel lub AMD z UEFI albo wspierana płyta ARM (na przykład NVIDIA Jetson), w każdym przypadku z TPM 2.0 spełniającym wymagania. TPM to wymóg, a nie preferencja. Certyfikujemy Twój sprzęt i od tej chwili go utrzymujemy. Obraz budujemy pod Twoją płytę, więc nie zależysz od cudzego cyklu wymiany sprzętu.', examples: 'Intel · AMD · ARM (np. NVIDIA Jetson) · wymagany TPM 2.0' },
-      { label: 'Nasz', title: 'Konstrukcje na zamówienie do specjalnych, wymagających projektów', desc: 'Do kilku wyjątkowo wymagających projektów (mgła solna, długotrwałe wibracje, udary i skrajne temperatury) sami projektujemy i budujemy sprzęt, bo żaden gotowy tego nie wytrzyma. To konstrukcje w fazie MVP, budowane do projektów specjalnych i specyfikowane osobno dla każdego projektu, a nie certyfikowany produkt katalogowy. Opcje reakcji na fizyczną ingerencję w urządzenie ustalamy w tych konstrukcjach osobno dla każdego projektu, pod Twoje wymagania bezpieczeństwa, a nie z katalogu.', examples: 'Szczelna obudowa aluminiowa · zaprojektowana na udary i wibracje · ujawnia próby ingerencji · tylko projekty specjalne' },
+      { label: 'Nasz', title: 'Konstrukcje na zamówienie do specjalnych, wymagających projektów', desc: 'Do kilku wyjątkowo wymagających projektów (mgła solna, długotrwałe wibracje, udary i skrajne temperatury) budujemy sprzęt na zamówienie, bo żaden gotowy tego nie wytrzyma. To konstrukcje w fazie MVP, specyfikowane osobno dla każdego projektu, a nie produkt katalogowy. Opcje reakcji na fizyczną ingerencję w urządzenie ustalamy osobno dla każdego projektu, pod Twoje wymagania bezpieczeństwa.', examples: 'Szczelna obudowa aluminiowa · zaprojektowana na udary i wibracje · reakcja na ingerencję na życzenie · tylko projekty specjalne' },
     ],
   },
   pricing: {
@@ -511,7 +516,7 @@ const pl: Content = {
       { label: 'Zobowiązanie do zwrotu', value: '950 € — podpisujesz zobowiązanie do zwrotu; niczego nie pobieramy, jeśli urządzenie wróci nieuszkodzone, a w innym razie najwyżej 950 €' },
     ],
     tiersTitle: 'Za aktywne urządzenie, miesięcznie, na profil sprzętowy',
-    tiersNote: 'Stawki progowe: stawka danego progu dotyczy tylko urządzeń, które się w nim mieszczą. Wybierz telemetrię (naszą lub własną) oraz profil (wspierany lub własny).',
+    tiersNote: 'Stawki progowe: stawka danego progu dotyczy tylko urządzeń, które się w nim mieszczą. Wybierz telemetrię (naszą lub własną) oraz profil (wspierany lub własny). Przy naszej telemetrii zbieramy i przetwarzamy dane o stanie urządzeń za Ciebie, a przy własnej korzystasz z własnego potoku danych.',
     colTier: 'Próg', colDevices: 'Aktywne urządzenia', colOwn: 'Twoja telemetria', colOurs: 'Nasza telemetria',
     profiles: [
       { name: 'Profil wspierany', note: 'Sprzęt, który już certyfikujemy: płyty od naszego partnera sprzętowego albo Twoja własna płyta, gdy ją scertyfikujemy. Wspólne utrzymanie to tańsza droga do zarządzanej floty.', rows: [
@@ -545,6 +550,7 @@ const pl: Content = {
       { label: 'Wsparcie w rozszerzonych godzinach', price: 'od 11 000 €/rok' },
       { label: 'Dyżur 24/7', price: 'Wycena indywidualna' },
       { label: 'Hosting danych klienta', price: 'Domyślnie wyłączony · wycena po włączeniu' },
+      { label: 'Warianty wdrożenia', price: 'Warstwa sterowania u Ciebie · własny korzeń zaufania · aktualizacje offline · secure swap. Wycena dla projektu' },
     ],
     examplesTitle: 'Przykłady wyliczeń',
     examplesNote: 'Miesięczne kwoty na profil sprzętowy, liczone kolejno według progów, dla obu opcji telemetrii. Minimum to kwota minimalna: poniżej niej płacisz minimum, powyżej płacisz za aktywne urządzenia według powyższych stawek.',
@@ -573,6 +579,8 @@ const pl: Content = {
       { q: 'Od kiedy mogą działać moje urządzenia produkcyjne?', a: 'Zaczynasz od okresu próbnego albo, jeśli masz własną płytę, od projektu uruchomienia. Datę, od której obejmujemy Twoje urządzenia produkcyjne, ustalamy z Tobą i zapisujemy w umowie.' },
       { q: 'Czy mogę uruchomić HurricaneOS na sprzęcie, który już mam?', a: 'Zwykle tak. 64-bitowa platforma Intel lub AMD z UEFI albo wspierana płyta ARM, w każdym przypadku z TPM 2.0, może zostać certyfikowana jako profil wspierany. Jeśli Twoja płyta nie jest jeszcze wspierana, w ramach uruchomienia profilu własnego certyfikujemy ją i utrzymujemy jako osobny profil. TPM jest wymogiem bezwzględnym.' },
       { q: 'Skąd wziąć obraz wzorcowy (golden image)?', a: 'Buduje go i dostarcza Global Storm. Obraz jest przygotowany pod Twój typ sprzętu, czyli architekturę procesora i nośnik rozruchowy (na przykład Intel z NVMe/SSD albo eMMC), więc nie udostępniamy go publicznie do pobrania. Poproś o niego przez formularz kontaktowy albo mailem. Przed pierwszym uruchomieniem urządzenie musi być u nas wstępnie zarejestrowane: niezarejestrowane urządzenie uruchomi się, ale nie zostanie dopuszczone do konfiguracji. Procedurę wgrywania obrazu krok po kroku opisuje instrukcja użytkownika dostarczana w ramach programu urządzeń.' },
+      { q: 'Czy HurricaneOS może działać bez Waszej chmury?', a: 'Tak, jako wariant uzgadniany dla projektu. Warstwę sterowania i prywatny rejestr można uruchomić w infrastrukturze, którą zapewniasz, a urządzenia bez żadnej łączności można aktualizować z szyfrowanego nośnika USB. Większość flot zaczyna od zarządzanej chmury. Powiedz nam, na co pozwala Twoja sieć, a zakres ustalimy razem z Tobą.' },
+      { q: 'Czy mogę mieć własny korzeń zaufania?', a: 'Tak, jako wariant uzgadniany dla projektu. System i Twoje aplikacje są podpisywane Twoim własnym urzędem certyfikacji. System uruchamia się tylko na sprzęcie z Twoim certyfikatem, a Twoje aplikacje działają tylko w Twoim systemie.' },
     ],
   },
   team: {
@@ -586,8 +594,8 @@ const pl: Content = {
       { label: 'Specjalizacja', value: 'Systemy wbudowane · bezpieczeństwo systemów operacyjnych · dostarczanie oprogramowania w modelu cloud-native' },
     ],
     people: [
-      { name: 'Wojtek', role: 'Współzałożyciel i architekt systemów', bio: 'Odpowiada za architekturę platformy i strategię wdrożeń na urządzeniach brzegowych w przemyśle.', linkedin: 'https://www.linkedin.com/in/wojciech-zydecki' },
-      { name: 'Mohsen', role: 'Współzałożyciel, odpowiada za sprzęt', bio: 'Projektuje wytrzymałe platformy wbudowane do wymagających zastosowań brzegowych.', linkedin: 'https://www.linkedin.com/in/mohsen-shaali-91031268' },
+      { name: 'Wojciech Żydecki', role: 'Współzałożyciel i architekt systemów', bio: 'Odpowiada za architekturę platformy i strategię wdrożeń na urządzeniach brzegowych w przemyśle.', linkedin: 'https://www.linkedin.com/in/wojciech-zydecki' },
+      { name: 'Mohsen Shaali', role: 'Współzałożyciel, odpowiada za sprzęt', bio: 'Projektuje wytrzymałe platformy wbudowane do wymagających zastosowań brzegowych.', linkedin: 'https://www.linkedin.com/in/mohsen-shaali-91031268' },
     ],
   },
   contact: {
@@ -616,14 +624,14 @@ const pl: Content = {
     place: company.pl.place,
     krsLabel: 'KRS',
     detailsLabel: 'Dane rejestrowe',
-    desc: 'Niezmienny, zarządzany system operacyjny dla urządzeń brzegowych: na sprzęcie gotowym na HurricaneOS od naszego partnera sprzętowego, na Twoim własnym albo na konstrukcjach na zamówienie do najtrudniejszych warunków.',
+    desc: 'Niezmienny, zarządzany system operacyjny dla urządzeń brzegowych: na sprzęcie partnera gotowym na HurricaneOS, na Twoim własnym albo na konstrukcjach na zamówienie do najtrudniejszych warunków.',
     colPlatform: 'Platforma', colCompany: 'Firma', colConnect: 'Kontakt', privacy: 'Prywatność', euHosted: 'Platforma hostowana w UE (w ramach EOG)',
   },
   compliance: { eyebrow: 'Zgodność', title: 'HurricaneOS a regulacje UE', desc: 'Urządzeń podłączonych do sieci dotyczą trzy unijne regulacje, a to, która wiąże Ciebie, zależy od Twojej roli. To mapowanie techniczne sporządzone w dobrej wierze, a nie porada prawna.', cta: 'Porozmawiajmy' },
   teasers: {
     architecture: { title: 'Co naprawdę znajduje się na urządzeniu', link: 'Zobacz pełną architekturę →' },
     field: { eyebrow: 'Raport z terenu', title: 'Pracuje w maszynowni żaglowca, na morzu', caption: 'Na morzu od czerwca 2026 na STS Kapitan Głowacki.', link: 'Przeczytaj raport z terenu →' },
-    pricing: { eyebrow: 'Cennik', title: 'Bezpłatny miesięczny okres próbny.', desc: 'Zacznij bezpłatnie, przez miesiąc, na płycie, którą już certyfikujemy, albo wybierz 3-miesięczny płatny okres próbny na urządzeniu wziętym w najem od naszego partnera sprzętowego. Wspierana flota 10 urządzeń to 300 €/mies., a 250 urządzeń to 375 €/mies. (przy własnej telemetrii).', link: 'Zobacz pełny cennik →' },
+    pricing: { eyebrow: 'Cennik', title: 'Bezpłatny miesięczny okres próbny.', desc: 'Zacznij bezpłatnie, przez miesiąc, na płycie, którą już certyfikujemy, albo wybierz 3-miesięczny płatny okres próbny na urządzeniu partnera wziętym w najem. Wspierana flota 10 urządzeń to 300 €/mies., a 250 urządzeń to 375 €/mies. (przy własnej telemetrii).', link: 'Zobacz pełny cennik →' },
     closing: { eyebrow: 'Zacznij', title: 'Zobacz HurricaneOS w działaniu', desc: 'Umów 30-minutowe demo albo zapytaj o okres próbny na płycie, którą certyfikujemy, lub na urządzeniu w najmie. Rozmowa do niczego nie zobowiązuje.' },
   },
 };

@@ -6,6 +6,7 @@ import Consent from '../components/Consent.astro';
 import { showNeriticLink } from '../data/features';
 import neriticNavCss from '../styles/neritic-nav.css?raw';
 import { localizePath, type Locale } from '../i18n/ui';
+import { company } from '../data/company';
 
 interface Props {
   title: string;
@@ -25,6 +26,19 @@ const skip = locale === 'pl' ? 'Przejdź do treści' : 'Skip to content';
 // Minimal social preview: ONE static OG image,
 // image-preview only — no share buttons/UI. title/description/url/image + card type only.
 const ogImage = site + '/og.png';
+// Structured data: who publishes the site. Facts come from data/company.ts, the same source as the footer.
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': site + '/#organization',
+  name: company.name,
+  url: site + '/',
+  logo: site + '/apple-touch-icon.png',
+  email: company.email,
+  vatID: company.countryCode + company.nip,
+  address: { '@type': 'PostalAddress', streetAddress: company.street, postalCode: company.postalCode, addressLocality: company.seat, addressCountry: company.countryCode },
+  sameAs: ['https://www.linkedin.com/company/global-storm'],
+};
 const metaDesc = description ?? (locale === 'pl' ? 'HurricaneOS — zarządzany, niezmienny system edge.' : 'HurricaneOS — managed, immutable edge OS.');
 ---
 <!doctype html>
@@ -52,6 +66,7 @@ const metaDesc = description ?? (locale === 'pl' ? 'HurricaneOS — zarządzany,
     {!noindex && <link rel="alternate" hreflang="en" href={enHref} />}
     {!noindex && <link rel="alternate" hreflang="pl" href={plHref} />}
     {!noindex && <link rel="alternate" hreflang="x-default" href={enHref} />}
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />}
     <link rel="preload" href="/fonts/saira-var-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

@@ -38,6 +38,7 @@ const [sup, cus] = p.profiles;
   .pt__plate dt { display: flex; align-items: center; padding-block: 14px; }
   .pt__plate dd { padding-block: 14px; }
   .pt__terms { color: var(--steel); }
+  @media (max-width: 600px) { .pt__terms { font-size: 16px; } }
   .pt__plate > :nth-child(-n + 2) { border-top: 0; }
   @media (max-width: 600px) { .pt__plate > :nth-child(2) { border-top: 0; } .pt__plate > dt:first-child { border-top: 0; } }
   @media (max-width: 860px) { .pt { grid-template-columns: minmax(0, 1fr); } }
