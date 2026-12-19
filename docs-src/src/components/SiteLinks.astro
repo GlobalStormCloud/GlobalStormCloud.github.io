@@ -1,0 +1,25 @@
+---
+// Header links back to the product site. They take the slot Starlight keeps for social icons, so they sit at the
+// right of the header on wide screens and at the foot of the menu on phones.
+const links = [
+	{ href: '/platform/', label: 'Platform' },
+	{ href: '/pricing/', label: 'Pricing' },
+];
+---
+{links.map((l) => <a class="site-link" href={l.href}>{l.label}</a>)}
+<a class="site-link site-link--cta" href="/company/#contact">Book a Demo</a>
+
+<style>
+	/* Not in a Starlight layer, and named from the slot they sit in: the theme's own sidebar link rules are
+	   unlayered and would otherwise restyle these links in the phone menu. */
+	:global(.social-icons) .site-link {
+		display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm); font-weight: 600; text-decoration: none; white-space: nowrap; background: none;
+	}
+	:global(.social-icons) .site-link:hover { color: var(--sl-color-white); background: none; text-decoration: underline; text-underline-offset: 4px; }
+	:global(.social-icons) .site-link--cta { min-height: 2.25rem; padding: 0 0.875rem; border: 1px solid var(--sl-color-white); border-radius: 4px; color: var(--sl-color-white); }
+	/* Between the phone menu and a wide header the title needs the room: keep the one action, then none. */
+	@media (min-width: 50rem) and (max-width: 61.99rem) { :global(.social-icons) .site-link:not(.site-link--cta) { display: none; } }
+	@media (min-width: 50rem) and (max-width: 53.99rem) { :global(.social-icons) .site-link { display: none; } }
+	:global(.social-icons) .site-link--cta:hover { background: var(--sl-color-white); color: var(--sl-color-black); text-decoration: none; }
+</style>

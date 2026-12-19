@@ -7,8 +7,15 @@ const { c, locale, pick } = Astro.props;
 const s = site[locale];
 const f = c.faq;
 const items = pick ? pick.map((i) => f.items[i]).filter(Boolean) : f.items;
+// Structured data only where the full list is shown, so a page that repeats a few questions does not duplicate it.
+const faqLd = pick ? null : {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((it) => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })),
+};
 ---
 <section class="band wrap" id="faq" aria-labelledby="faq-h">
+  {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
   <div class="head">
     <div>
       <p class="index">{s.sections.faq}</p>
@@ -35,7 +42,7 @@ const items = pick ? pick.map((i) => f.items[i]).filter(Boolean) : f.items;
   .q__i::before, .q__i::after { content: ""; position: absolute; left: 0; top: 6.5px; width: 14px; height: 1.5px; background: var(--ink); transition: transform var(--dur) var(--ease); }
   .q__i::after { transform: rotate(90deg); }
   .q[open] .q__i::after { transform: rotate(0deg); }
-  .q__a { padding: 0 0 22px; max-width: 46em; font-size: 16px; }
+  .q__a { padding: 0 0 22px; max-width: 42em; font-size: 16px; }
   /* Hover cue: the title is underlined and the plus turns amber-deep (5.1:1 on paper). */
   .q summary:hover .q__t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
   .q summary:hover .q__i::before, .q summary:hover .q__i::after { background: var(--amber-deep); }

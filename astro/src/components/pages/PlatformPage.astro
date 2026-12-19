@@ -23,7 +23,7 @@ const m = site[locale].meta.platform;
 ---
 <Layout title={m.title} description={m.desc} locale={locale} path="/platform">
   <PageHead eyebrow={c.platform.eyebrow} title={c.platform.title} desc={c.platform.desc} beacon />
-  <PageRail locale={locale} items={platformRail(locale)} cta={c.hero.cta} dense />
+  <PageRail locale={locale} items={platformRail(locale)} dense />
   <Pillars c={c} locale={locale} full><InlineCta c={c} locale={locale} /></Pillars>
   <BootFeature locale={locale} />
   <DiagramSection c={c} locale={locale} kind="anatomy" />

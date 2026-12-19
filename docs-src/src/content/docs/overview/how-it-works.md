@@ -31,3 +31,4 @@ The end-to-end flow:
 - Identity is hardware-backed — each device holds its own key in a TPM 2.0 chip and is designed so the identity cannot be copied to another device.
 - Deployment is manual and deliberate — a new build never auto-ships. You choose which build goes live.
 - Secure by default — devices ship locked down: a deny-by-default firewall, isolated containers, and communication/I/O interfaces (serial/COM ports, etc.) disabled out of the box. Hardware access is granted only through the approved capability broker (section 9).
+- Boot and storage are protected — secure boot and disk encryption are on by default, backed by the TPM 2.0. A USB key the device does not expect is neither mounted nor recognised.

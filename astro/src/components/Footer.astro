@@ -74,14 +74,18 @@ const companyLinks = [
   .foot__logo { display: inline-flex; color: var(--paper); min-height: 44px; align-items: center; }
   .foot__logo :global(.logo) { height: 34px; }
   .foot__desc { margin-top: 20px; color: var(--mist); max-width: 30em; font-size: 15px; }
+  @media (max-width: 600px) { .foot__desc { font-size: 16px; } }
   .foot__eu { margin-top: 20px; display: flex; align-items: center; gap: 10px; color: var(--paper); }
   .foot__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .foot__h { color: var(--mist); margin-bottom: 12px; }
   .foot__cols li a { display: inline-flex; align-items: center; min-height: 36px; color: var(--paper); text-decoration: none; font-size: 15px; overflow-wrap: anywhere; }
   .foot__cols li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  /* On touch screens the footer links are a full 44 px tall. */
+  @media (pointer: coarse), (max-width: 700px) { .foot__cols li a { min-height: 44px; } }
   .foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; color: var(--mist); }
   .foot__entity a { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
-  .foot__consent { padding: 0; border: 0; background: none; font: inherit; color: var(--paper); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .foot__consent { display: inline-flex; align-items: center; min-height: 28px; padding: 0; border: 0; background: none; font: inherit; color: var(--paper); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  @media (pointer: coarse), (max-width: 700px) { .foot__consent { min-height: 44px; } }
   /* Three link columns stay side by side until 640 px, so none is orphaned on a tablet. Below that the
      third column (Connect) spans the full row instead of sitting alone in half of one. */
   @media (max-width: 860px) { .foot__top { grid-template-columns: minmax(0, 1fr); } }

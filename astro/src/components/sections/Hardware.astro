@@ -72,6 +72,7 @@ const sup = c.pricing.profiles[0];
   .route__n { color: var(--steel); text-transform: uppercase; letter-spacing: 0.06em; }
   .route__d { font-size: 16px; max-width: 40em; }
   .route__ex { color: var(--steel); }
+  @media (max-width: 600px) { .route__ex, .hw__recnote { font-size: 16px; } }
   .hw__fig { margin: 0; display: grid; gap: 16px; }
   .hw__ph { aspect-ratio: 3 / 2; background: var(--seam); margin: 0; }
   /* Platform: the GSE-3 photos illustrate route 03 (bespoke), so they sit level with it, not with route 01. */
@@ -82,8 +83,9 @@ const sup = c.pricing.profiles[0];
   .onb__list { margin-top: 18px; border-top: 1px solid var(--alloy); }
   .onb__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 8px 32px; padding: 16px 0; border-bottom: 1px solid var(--alloy); }
   .onb__row dt { color: var(--steel); }
-  .onb__row dd { margin: 0; max-width: 52em; }
-  .onb__note { margin-top: 16px; max-width: 52em; font-size: 15px; }
+  .onb__row dd { margin: 0; max-width: 42em; }
+  .onb__note { margin-top: 16px; max-width: 44em; font-size: 15px; }
+  @media (max-width: 600px) { .onb__note { font-size: 16px; } }
   .more { margin-top: 32px; }
   @media (max-width: 860px) { .hw { grid-template-columns: minmax(0, 1fr); } .onb__row { grid-template-columns: minmax(0, 1fr); } }
 </style>

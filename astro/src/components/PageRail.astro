@@ -5,25 +5,21 @@
 //   layout="side" — the vertical sticky column beside a narrow body (Compliance).
 // Below its breakpoint both collapse to the same compact control: a 48 px sticky bar showing "On this page" + the
 // section you are in; it opens a list. The current section carries aria-current="location" and a lit amber lamp;
-// a hairline at the bottom of the bar fills with scroll progress. The last item is always "Book a demo".
+// a hairline at the bottom of the bar fills with scroll progress.
 // No JS: the list simply shows as a normal in-flow list (the `js` class gates every collapsed state).
-import Arrow from './Arrow.astro';
-import { localizePath, type Locale } from '../i18n/ui';
+import type { Locale } from '../i18n/ui';
 interface Item { id: string; label: string; }
 interface Props {
   locale: Locale;
   items: Item[];
-  /** Label of the final "Book a demo" item (the existing hero CTA string). */
-  cta: string;
   layout?: 'bar' | 'side';
   /** Optional small line above the list (side layout), e.g. "Last reviewed". */
   note?: string;
   /** Bar layout with many items (Platform has ten): tighter gaps and type, so the strip still fits from 1180 px. */
   dense?: boolean;
 }
-const { locale, items, cta, layout = 'bar', note, dense = false } = Astro.props;
+const { locale, items, layout = 'bar', note, dense = false } = Astro.props;
 const label = locale === 'pl' ? 'Na tej stronie' : 'On this page';
-const contact = localizePath('/company', locale) + '#contact';
 const uid = 'rail-list';
 ---
 <div class:list={['rail', `rail--${layout}`, { 'rail--dense': dense }]} data-rail>
@@ -38,7 +34,6 @@ const uid = 'rail-list';
         {note && <p class="mono rail__note">{note}</p>}
         <ol role="list" class="rail__list">
           {items.map((it) => <li><a href={`#${it.id}`} data-sec={it.id}>{it.label}</a></li>)}
-          <li class="rail__book"><a class="btn btn--ghost btn--sm" href={contact}>{cta}<Arrow /></a></li>
         </ol>
       </div>
     </nav>
@@ -66,12 +61,9 @@ const uid = 'rail-list';
   /* The reserved lamp slot (16 px) hangs into the gutter so the first label lines up with the page content edge. */
   .rail--bar .rail__list { height: 100%; gap: clamp(14px, 1.9vw, 30px); margin-left: -16px; }
   .rail--bar .rail__list a:not(.btn) { height: 100%; white-space: nowrap; }
-  .rail--bar .rail__book { margin-left: auto; display: flex; align-items: center; }
-  .rail--bar .rail__book .btn { min-height: 34px; padding: 0 14px; font-size: 13px; white-space: nowrap; }
   @media (min-width: 1180px) {
     .rail--dense .rail__list { gap: clamp(6px, calc(1.6vw - 10px), 22px); }
     .rail--dense .rail__list a:not(.btn) { gap: 6px; font-size: 13px; }
-    .rail--dense .rail__book { padding-left: 8px; }
   }
 
   /* ---------- side layout (Compliance) ---------- */
@@ -81,7 +73,6 @@ const uid = 'rail-list';
   .rail--side .rail__list { flex-direction: column; }
   .rail--side .rail__list a:not(.btn) { padding: 9px 0; border-bottom: 1px solid var(--alloy); font-weight: 450; line-height: 1.35; }
   .rail--side .rail__list a[aria-current='location'] { font-weight: 650; border-bottom-color: var(--ink); }
-  .rail--side .rail__book { margin-top: 20px; }
 
   /* ---------- compact control (bar < 1180 px, side <= 1040 px) ---------- */
   @media (max-width: 1179px) {
@@ -107,8 +98,6 @@ const uid = 'rail-list';
     .js .rail--bar.is-open .rail__panel { display: block; }
     .rail--bar .rail__list { flex-direction: column; height: auto; gap: 0; margin-left: 0; }
     .rail--bar .rail__list a:not(.btn) { height: auto; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--alloy); white-space: normal; }
-    .rail--bar .rail__book { margin: 18px 0 0; display: block; }
-    .rail--bar .rail__book .btn { width: 100%; min-height: 48px; background: var(--amber); border-color: var(--amber); color: var(--ink); font-size: 15px; }
     /* Panel stays as an in-flow list without JS. */
     html:not(.js) .rail--bar { position: static; }
     html:not(.js) .rail--bar .rail__toggle { display: none; }
@@ -126,7 +115,6 @@ const uid = 'rail-list';
     .js .rail--side.is-open .rail__panel { display: block; }
     .rail--side .rail__note { margin-bottom: 8px; }
     .rail--side .rail__list a:not(.btn) { min-height: 48px; }
-    .rail--side .rail__book .btn { width: 100%; min-height: 48px; background: var(--amber); border-color: var(--amber); color: var(--ink); font-size: 15px; }
     html:not(.js) .rail--side { position: static; margin-inline: 0; }
     html:not(.js) .rail--side .rail__toggle { display: none; }
     html:not(.js) .rail--side .rail__panel { position: static; box-shadow: none; padding: 0; }

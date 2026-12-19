@@ -14,10 +14,23 @@ const { locale } = Astro.props;
 const c = content[locale];
 const p = c.pricing;
 const m = site[locale].meta.pricing;
+// Structured data: the product and its lowest and highest published per-device rate (EUR, per month).
+const rates = p.profiles.flatMap((pr) => pr.rows.flatMap((r) => [r.own, r.ours])).map((v) => parseFloat(v.replace(/[^0-9.,]/g, '').replace(',', '.')));
+const productLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'HurricaneOS',
+  applicationCategory: 'Operating system',
+  operatingSystem: 'Linux',
+  description: m.desc,
+  publisher: { '@id': 'https://globalstorm.cloud/#organization' },
+  offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: Math.min(...rates).toFixed(2), highPrice: Math.max(...rates).toFixed(2), offerCount: rates.length },
+};
 ---
 <Layout title={m.title} description={m.desc} locale={locale} path="/pricing">
+  <script type="application/ld+json" set:html={JSON.stringify(productLd)} />
   <PageHead eyebrow={p.eyebrow} title={p.title} desc={p.desc} terms={p.terms} />
-  <PageRail locale={locale} items={pricingRail(locale)} cta={c.hero.cta} />
+  <PageRail locale={locale} items={pricingRail(locale)} />
   <Pricing c={c} locale={locale} />
   {/* The three buying questions (active device, trial, telemetry) sit next to the prices they explain. */}
   <Faq c={c} locale={locale} pick={[0, 1, 2]} />

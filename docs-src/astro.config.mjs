@@ -13,11 +13,12 @@ export default defineConfig({
 			title: 'HurricaneOS Documentation',
 			customCss: ['./src/styles/theme.css'],
 			// Anodised theme (paper / ink / amber), light only, matching globalstorm.cloud: no colour-scheme
-			// picker, the brand lockup in the header, the site's Lucide arrows on prev/next.
+			// picker, the brand lockup and links back to the product site in the header, the site's Lucide arrows on prev/next.
 			components: {
 				ThemeProvider: './src/components/ThemeProvider.astro',
 				ThemeSelect: './src/components/Empty.astro',
 				SiteTitle: './src/components/SiteTitle.astro',
+				SocialIcons: './src/components/SiteLinks.astro',
 				Pagination: './src/components/Pagination.astro',
 				Footer: './src/components/Footer.astro',
 			},
@@ -95,6 +96,7 @@ export default defineConfig({
 						{ slug: 'operators/prerequisites' },
 						{ slug: 'operators/flashing-a-device' },
 						{ slug: 'operators/bulk-provisioning' },
+						{ slug: 'reference/advanced-options' },
 						{ slug: 'operators/first-boot' },
 					],
 				},
@@ -114,7 +116,6 @@ export default defineConfig({
 				{
 					label: 'Reference',
 					items: [
-						{ slug: 'reference/advanced-options' },
 						{ slug: 'reference/day-2-operations' },
 						{ slug: 'reference/troubleshooting' },
 						{ slug: 'reference/glossary' },

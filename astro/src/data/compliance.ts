@@ -11,7 +11,7 @@ interface ComplianceDoc {
 }
 
 const en: ComplianceDoc = {
-  reviewed: 'Last reviewed: 19 October 2026',
+  reviewed: 'Last reviewed: 19 December 2026',
   intro: 'Three EU regimes touch connected devices, and which one binds you depends on what you do. If you operate a fleet in a covered sector, NIS2 applies to you. If you place products on the market, the Radio Equipment Directive and the Cyber Resilience Act apply to you. Some organisations are both. This page is split the same way, because the obligations are not interchangeable. It is a good-faith technical mapping, not legal advice.',
   glanceTitle: 'The regulations at a glance',
   glanceCols: ['Regulation', 'Who it binds', 'Status'],
@@ -39,7 +39,7 @@ const en: ComplianceDoc = {
           ['(e) Security in acquisition, development, maintenance; vulnerability handling', 'Provided', 'Monthly security updates, CVE backports against your specific board, verified OTA delivery, and a documented disclosure contact. The core of what the subscription buys.'],
           ['(f) Policies to assess effectiveness of risk-management measures', 'Supported', 'CVE scan results on every build, OS version and update history per device, and device health data in your dashboard. The assessment against your own policy is yours.'],
           ['(g) Basic cyber hygiene and security training', 'Yours', 'Staff training is an organisational duty. The platform reduces the surface: an immutable root filesystem means an operator cannot casually weaken a device.'],
-          ['(h) Cryptography and, where appropriate, encryption', 'Supported', 'Device-to-cloud channels are encrypted and mutually authenticated (mutual TLS), using a device identity key held in a TPM 2.0. On the device, disk encryption is on by default, backed by a hardware security module.'],
+          ['(h) Cryptography and, where appropriate, encryption', 'Supported', 'Device-to-cloud channels are encrypted and mutually authenticated (mutual TLS), using a device identity key held in a TPM 2.0. On the device, disk encryption is on by default, backed by the same TPM.'],
           ['(i) HR security, access control, asset management', 'Supported', 'Console access per account and a complete, authoritative device asset register. HR security and your identity provider are yours.'],
           ['(j) Multi-factor authentication, secured communications', 'Supported', 'Mutually-authenticated, encrypted device-to-cloud channels (mutual TLS, hardware-backed device identity). Console sign-in uses individual accounts. MFA across your own workforce is yours.'],
         ],
@@ -95,7 +95,7 @@ const en: ComplianceDoc = {
 };
 
 const pl: ComplianceDoc = {
-  reviewed: 'Ostatni przegląd: 19 października 2026',
+  reviewed: 'Ostatni przegląd: 19 grudnia 2026',
   intro: 'Urządzeń podłączonych do sieci dotyczą trzy unijne regulacje, a to, która wiąże Ciebie, zależy od Twojej roli. Jeśli jesteś operatorem floty w sektorze objętym przepisami, dotyczy Cię NIS2. Jeśli wprowadzasz produkty do obrotu, dotyczą Cię dyrektywa w sprawie urządzeń radiowych (RED) i Cyber Resilience Act. Niektóre organizacje pełnią obie role. Ta strona jest podzielona w ten sam sposób, bo tych obowiązków nie da się stosować zamiennie. To mapowanie techniczne sporządzone w dobrej wierze, a nie porada prawna.',
   glanceTitle: 'Regulacje w skrócie',
   glanceCols: ['Regulacja', 'Kogo wiąże', 'Status'],
@@ -123,7 +123,7 @@ const pl: ComplianceDoc = {
           ['(e) Bezpieczeństwo przy nabywaniu, rozwoju i utrzymaniu systemów; postępowanie z podatnościami', 'Zapewnione', 'Comiesięczne aktualizacje bezpieczeństwa, backporty poprawek CVE dla Twojej konkretnej płyty, weryfikowane aktualizacje OTA i udokumentowany kontakt do zgłaszania podatności. To sedno tego, za co płacisz w subskrypcji.'],
           ['(f) Polityki i procedury oceny skuteczności środków zarządzania ryzykiem', 'Wspierane', 'Wyniki skanu CVE przy każdym buildzie, wersja systemu i historia aktualizacji każdego urządzenia oraz dane o stanie urządzeń w Twoim panelu. Ocena względem Twojej polityki jest po Twojej stronie.'],
           ['(g) Podstawowe praktyki cyberhigieny i szkolenia', 'Po Twojej stronie', 'Szkolenie personelu to obowiązek organizacyjny. Platforma zmniejsza powierzchnię ataku: niezmienny główny system plików sprawia, że operator nie osłabi przypadkiem zabezpieczeń urządzenia.'],
-          ['(h) Kryptografia i, w stosownych przypadkach, szyfrowanie', 'Wspierane', 'Kanały między urządzeniem a chmurą są szyfrowane i wzajemnie uwierzytelniane (wzajemny TLS), a klucz tożsamości urządzenia jest przechowywany w TPM 2.0. Na urządzeniu szyfrowanie dysku jest domyślnie włączone i opiera się na sprzętowym module bezpieczeństwa.'],
+          ['(h) Kryptografia i, w stosownych przypadkach, szyfrowanie', 'Wspierane', 'Kanały między urządzeniem a chmurą są szyfrowane i wzajemnie uwierzytelniane (wzajemny TLS), a klucz tożsamości urządzenia jest przechowywany w TPM 2.0. Na urządzeniu szyfrowanie dysku jest domyślnie włączone i opiera się na tym samym układzie TPM.'],
           ['(i) Bezpieczeństwo zasobów ludzkich, kontrola dostępu, zarządzanie aktywami', 'Wspierane', 'Dostęp do konsoli na indywidualnych kontach oraz kompletny, wiarygodny rejestr urządzeń. Bezpieczeństwo zasobów ludzkich i Twój dostawca tożsamości są po Twojej stronie.'],
           ['(j) Uwierzytelnianie wieloskładnikowe, zabezpieczona komunikacja', 'Wspierane', 'Wzajemnie uwierzytelniane, szyfrowane kanały między urządzeniem a chmurą (wzajemny TLS, tożsamość urządzenia zakotwiczona w sprzęcie). Do konsoli każdy loguje się na własne konto. MFA w Twoim zespole jest po Twojej stronie.'],
         ],

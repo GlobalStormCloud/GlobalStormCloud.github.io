@@ -22,6 +22,10 @@ export const company = {
   nip: '9512581476',
   regon: '526842855',
   seat: 'Warszawa',
+  /** Structured parts of the seat address, for machine-readable output. Keep in step with `address` below. */
+  street: 'Trele 2',
+  postalCode: '02-842',
+  countryCode: 'PL',
   en: {
     place: 'Warsaw, Poland',
     address: 'Trele 2, 02-842 Warszawa',

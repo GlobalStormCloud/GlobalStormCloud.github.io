@@ -17,12 +17,12 @@ const fromPrice = c.pricing.profiles[0].rows[0].own; // Launch band, supported, 
 const fullSrc = '/media/hurricaneos-boot.webm';
 const bootSrc = '/media/hurricaneos-boot-hero.webm';
 const loopSrc = '/media/hurricaneos-boot-hero-loop.webm';
-const poster = '/media/hurricaneos-boot-poster.jpg';
+const poster = '/media/hurricaneos-boot-poster.webp';
 ---
 <section class="hero wrap" aria-labelledby="hero-h">
   <div class="hero__copy">
     <p class="eyebrow legend"><span class="beacon" aria-hidden="true"></span>{h.eyebrow}</p>
-    <h1 id="hero-h" class="display">{h.title} <span class:list={[{ nb: locale === 'en' }]}>{h.titleAccent}</span></h1>
+    <h1 id="hero-h" class:list={['display', { 'h1--fit': locale === 'en' }]}>{h.title} <span class:list={[{ nb: locale === 'en' }]}>{h.titleAccent}</span></h1>
     <p class="lead">{h.desc}</p>
     <div class="hero__ctas">
       <a class="btn btn--primary" href={localizePath('/company', locale) + '#contact'}>{h.cta}<Arrow /></a>
@@ -103,9 +103,16 @@ const poster = '/media/hurricaneos-boot-poster.jpg';
 <style>
   .hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 32px 48px; align-items: start; padding-block: clamp(32px, 5vw, 72px) clamp(40px, 6vw, 80px); }
   .hero h1 { margin: 26px 0 26px; font-size: clamp(36px, 1.6rem + 2.6vw, 60px); }
-  .nb { white-space: nowrap; }
+  /* The last line of the English headline must not break. It is about 9.9em wide, so where container units
+     are supported the size follows the column (9.6cqi keeps it inside); elsewhere the line may wrap. */
+  .hero__copy { container-type: inline-size; }
+  @supports (font-size: 1cqi) {
+    @media (min-width: 861px) { .hero h1.h1--fit { font-size: clamp(36px, 9.6cqi, 60px); } }
+    .nb { white-space: nowrap; }
+  }
   .hero__ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
   .hero__price { margin-top: 22px; color: var(--steel); }
+  @media (max-width: 600px) { .hero__price { font-size: 16px; } }
   .hero__partner { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--alloy); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
   .hero__partner-lbl { color: var(--steel); }
   /* Same treatment as the PwC row on Company: Inter 600, 17 px, no tracking. */
@@ -128,6 +135,7 @@ const poster = '/media/hurricaneos-boot-poster.jpg';
      smaller than the poster's, so the eager poster <img> remains the LCP element once the video is live. */
   .console__video { inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); opacity: 0; pointer-events: none; background: #000; }
   .console__video.is-live { opacity: 1; }
+  @media (max-width: 600px) { .console__screen { aspect-ratio: 16 / 10; } .console__poster, .console__video { object-position: left center; } }
   .console__fallback { padding: 20px; color: var(--paper); }
 
   .console__meta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; padding: 11px 15px; background: var(--graphite); border-top: 1px solid var(--rule-dark); color: var(--mist); font-size: 12px; }
@@ -150,6 +158,7 @@ const poster = '/media/hurricaneos-boot-poster.jpg';
     .console__meta { gap: 4px 14px; }
     .console__sep { display: none; }
   }
+  @media (max-width: 600px) { .console__cap { font-size: 16px; } }
 </style>
 
 <script is:inline>

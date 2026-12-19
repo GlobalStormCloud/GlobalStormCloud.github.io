@@ -19,6 +19,7 @@ const keep = (t: string) => t.replace('CRA-ready', 'CRA\u2011ready').replace('Ka
   .strip { padding-bottom: 0; }
   .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--alloy); border-bottom: 1px solid var(--alloy); }
   .proof li { padding: 18px 24px 18px 0; color: var(--steel); }
+  @media (max-width: 600px) { .proof li { font-size: 16px; } }
   .proof li + li { padding-left: 24px; border-left: 1px solid var(--alloy); }
   @media (max-width: 860px) {
     .proof { grid-template-columns: minmax(0, 1fr); }
