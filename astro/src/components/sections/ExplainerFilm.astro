@@ -1,0 +1,53 @@
+---
+// The HurricaneOS film (81 s, voice + music, English captions burned into the picture), directly
+// under the hero's proof strip. One self-hosted MP4 (/media/hurricaneos-film.mp4, 1920×1080 H.264, ~6 MB).
+// Hygiene: preload="none" (only the poster loads with the page), never autoplays (it has sound),
+// native controls, a text fallback and the full transcript. The film is English on both locales;
+// the Polish strings say so, and the transcript is marked lang="en".
+import Arrow from '../Arrow.astro';
+import { localizePath } from '../../i18n/ui';
+import type { Locale } from '../../i18n/ui';
+import type { Content } from '../../data/content';
+import { site } from '../../data/site';
+import { film } from '../../data/film';
+interface Props { c: Content; locale: Locale; }
+const { c, locale } = Astro.props;
+const f = site[locale].film;
+---
+<section class="band" id="film" aria-labelledby="film-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="index">{f.index}</p>
+        <h2 id="film-h">{f.title}</h2>
+      </div>
+      <p class="lead">{f.desc}</p>
+    </div>
+    <figure class="film">
+      <video class="film__video" controls playsinline preload="none" width="1920" height="1080" poster={film.poster} aria-label={f.playLabel}>
+        <source src={film.src} type="video/mp4" />
+        <p class="film__fallback">{f.fallback} <a href={film.src}>{f.fallbackLink}</a></p>
+      </video>
+      <figcaption class="film__meta">
+        <span class="caption">{f.caption}</span>
+        <a class="btn btn--primary" href={localizePath('/company', locale) + '#contact'}>{c.hero.cta}<Arrow /></a>
+      </figcaption>
+    </figure>
+    <details class="film__transcript">
+      <summary>{f.transcript}</summary>
+      <div lang="en">{film.transcript.map((p) => <p>{p}</p>)}</div>
+    </details>
+  </div>
+</section>
+<style>
+  .film { margin: 0; }
+  .film__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); border: 1px solid var(--alloy); border-radius: var(--r-2); }
+  .film__fallback { padding: 20px; color: var(--paper); }
+  .film__meta { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-top: 16px; }
+  .film__meta .caption { margin-top: 0; }
+  .film__transcript { margin-top: 20px; border-top: 1px solid var(--alloy); }
+  .film__transcript summary { padding: 14px 0; cursor: pointer; color: var(--steel-deep); font: 400 15px/1.6 var(--f-mono); }
+  .film__transcript summary:hover { text-decoration: underline; }
+  .film__transcript div { max-width: 76ch; padding-bottom: 8px; }
+  .film__transcript p { margin: 0 0 12px; color: var(--steel-deep); }
+</style>
