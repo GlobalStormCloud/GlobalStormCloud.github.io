@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import HomeHero from '../sections/HomeHero.astro';
 import HomeStrip from '../sections/HomeStrip.astro';
+import ExplainerFilm from '../sections/ExplainerFilm.astro';
 import Pillars from '../sections/Pillars.astro';
 import DiagramSection from '../sections/DiagramSection.astro';
 import FieldReport from '../sections/FieldReport.astro';
@@ -22,6 +23,7 @@ const m = site[locale].meta.home;
 <Layout title={m.title} description={m.desc} locale={locale} path="/">
   <HomeHero c={c} locale={locale} />
   <HomeStrip c={c} locale={locale} />
+  <ExplainerFilm c={c} locale={locale} />
   {features.neriticAi && <NeriticBand locale={locale} />}
   <Pillars c={c} locale={locale} />
   <DiagramSection c={c} locale={locale} kind="anatomy-teaser" />

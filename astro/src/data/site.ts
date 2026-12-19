@@ -18,6 +18,7 @@ export interface Site {
     index: string; title: string; desc: string; frameLabel: string; caption: string;
     fallback: string; fallbackLink: string; playLabel: string;
   };
+  film: { index: string; title: string; desc: string; caption: string; playLabel: string; fallback: string; fallbackLink: string; transcript: string };
   sections: Record<'pillars' | 'architecture' | 'update' | 'pipeline' | 'console' | 'deploy' | 'hardware' | 'ownBuild' | 'compare' | 'field' | 'pricing' | 'cta' | 'facts' | 'people' | 'contact' | 'faq', string>;
   pillarsMore: string;
   field: { tag: string; unit: string; inService: string; engineAlt: string; shipAlt: string; deviceAlt: string; quoteLead: string };
@@ -89,6 +90,14 @@ const en: Site = {
     fallback: 'Your browser cannot play this video. It shows the HurricaneOS console start-up ending at the login prompt.',
     fallbackLink: 'Download the recording (WebM, 203 KB)',
     playLabel: 'Play the HurricaneOS boot recording',
+  },
+  film: {
+    index: 'Film', title: 'HurricaneOS in 81 seconds.',
+    desc: 'What HurricaneOS is, and what it takes off your team. With sound and captions.',
+    caption: '81 seconds · with sound · English captions in the picture',
+    playLabel: 'Play the HurricaneOS film',
+    fallback: 'Your browser cannot play this video.', fallbackLink: 'Download the film (MP4, 6 MB)',
+    transcript: 'Read the transcript',
   },
   sections: {
     pillars: '01 / Platform', architecture: '02 / On the device', update: '03 / OS updates', pipeline: '04 / Delivery',
@@ -229,6 +238,14 @@ const pl: Site = {
     fallback: 'Twoja przeglądarka nie odtwarza tego wideo. Pokazuje ono uruchomienie konsoli HurricaneOS, zakończone ekranem logowania.',
     fallbackLink: 'Pobierz nagranie (WebM, 203 KB)',
     playLabel: 'Odtwórz nagranie rozruchu HurricaneOS',
+  },
+  film: {
+    index: 'Film', title: 'HurricaneOS w 81 sekund.',
+    desc: 'Czym jest HurricaneOS i co zdejmuje z Twojego zespołu. Z dźwiękiem i napisami.',
+    caption: '81 sekund · z dźwiękiem · film po angielsku, angielskie napisy w obrazie',
+    playLabel: 'Odtwórz film o HurricaneOS',
+    fallback: 'Twoja przeglądarka nie odtwarza tego wideo.', fallbackLink: 'Pobierz film (MP4, 6 MB)',
+    transcript: 'Przeczytaj transkrypcję (po angielsku)',
   },
   sections: {
     pillars: '01 / Platforma', architecture: '02 / Na urządzeniu', update: '03 / Aktualizacje OS', pipeline: '04 / Dostarczanie',
