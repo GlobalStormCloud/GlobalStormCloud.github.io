@@ -92,11 +92,11 @@ const en: Site = {
     playLabel: 'Play the HurricaneOS boot recording',
   },
   film: {
-    index: 'Film', title: 'HurricaneOS in 81 seconds.',
+    index: 'Film', title: 'HurricaneOS in 88 seconds.',
     desc: 'What HurricaneOS is, and what it takes off your team. With sound and captions.',
-    caption: '81 seconds · with sound · English captions in the picture',
+    caption: '88 seconds · with sound · English captions in the picture',
     playLabel: 'Play the HurricaneOS film',
-    fallback: 'Your browser cannot play this video.', fallbackLink: 'Download the film (MP4, 6 MB)',
+    fallback: 'Your browser cannot play this video.', fallbackLink: 'Download the film (MP4, 11 MB)',
     transcript: 'Read the transcript',
   },
   sections: {
@@ -240,11 +240,11 @@ const pl: Site = {
     playLabel: 'Odtwórz nagranie rozruchu HurricaneOS',
   },
   film: {
-    index: 'Film', title: 'HurricaneOS w 81 sekund.',
+    index: 'Film', title: 'HurricaneOS w 88 sekund.',
     desc: 'Czym jest HurricaneOS i co zdejmuje z Twojego zespołu. Z dźwiękiem i napisami.',
-    caption: '81 sekund · z dźwiękiem · film po angielsku, angielskie napisy w obrazie',
+    caption: '88 sekund · z dźwiękiem · film po angielsku, angielskie napisy w obrazie',
     playLabel: 'Odtwórz film o HurricaneOS',
-    fallback: 'Twoja przeglądarka nie odtwarza tego wideo.', fallbackLink: 'Pobierz film (MP4, 6 MB)',
+    fallback: 'Twoja przeglądarka nie odtwarza tego wideo.', fallbackLink: 'Pobierz film (MP4, 11 MB)',
     transcript: 'Przeczytaj transkrypcję (po angielsku)',
   },
   sections: {
