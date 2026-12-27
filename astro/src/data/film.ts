@@ -1,12 +1,13 @@
-// The HurricaneOS film on the Home page (88 s, English voice, English captions in the picture).
+// The HurricaneOS film on the Home page (98 s, English voice, English captions in the picture).
 // The transcript is the approved narration, one entry per scene; it is English on both locales
-// because it is what the film says. Source and build: the hurricaneos-video project (script-v4.md, final/).
+// because it is what the film says. Source and build: the hurricaneos-video project (script-v8.md, v9/final/).
 export const film = {
   src: '/media/hurricaneos-film.mp4',
   poster: '/media/hurricaneos-film-poster.webp',
   transcript: [
     "One of your devices just installed an update. It didn't come back on.",
     'Now someone has to go there and fix it by hand. And you have hundreds of these devices, running for years.',
+    "But you can't just stop updating them. Attackers now use AI agents that look for systems running outdated software, and can break into them within hours. Cyber security authorities in Europe are already warning about it.",
     "In the EU, it's becoming the law. Manufacturers will have to keep connected products secure with updates.",
     'Looking after the operating system on those devices is a full-time job. And it never stops.',
     "That's the job we take on with HurricaneOS. It's an operating system for your devices, and we manage it for you. They can be in a factory, in a server room, or out in the field.",
